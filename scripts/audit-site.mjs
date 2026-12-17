@@ -130,7 +130,7 @@ function main() {
     'dist/robots.txt',
     'dist/404.html',
     'dist/pagefind/pagefind.js',
-    'dist/jcyb202620279f4a8e1c3b7d5024a6e9.txt'
+    'dist/a7e4c91b202620278f3d6e5a9c1b4d82.txt'
   ];
   for (const rf of requiredFiles) {
     if (!fs.existsSync(path.resolve(rf))) {

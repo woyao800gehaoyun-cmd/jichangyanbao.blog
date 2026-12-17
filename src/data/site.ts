@@ -12,7 +12,7 @@ export const SITE = {
   homeSubtitle: '机场品牌、套餐价格、线路结构与客户端选择研究。',
   homeDescription:
     '机场研报整理2026–2027年机场推荐与梯子推荐信息，涵盖机场品牌档案、套餐价格对比、中转机场、BGP机场、直连机场、IPLC、IEPL、原生IP、家宽IP，以及Clash、小火箭、V2RayN和Windows、Mac、Android、iOS、Linux客户端教程，提供网络线路研究、AI使用指南与常见故障排查。',
-  indexNowKey: 'jcyb202620279f4a8e1c3b7d5024a6e9'
+  indexNowKey: 'a7e4c91b202620278f3d6e5a9c1b4d82'
 };
 
 export interface NavItem {

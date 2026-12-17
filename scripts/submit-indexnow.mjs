@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const HOST = 'jichangyanbao.blog';
 const DOMAIN = `https://${HOST}`;
-const KEY = process.env.INDEXNOW_KEY || 'jcyb202620279f4a8e1c3b7d5024a6e9';
+const KEY = process.env.INDEXNOW_KEY || 'a7e4c91b202620278f3d6e5a9c1b4d82';
 const KEY_LOCATION = `${DOMAIN}/${KEY}.txt`;
 const LOG_DIR = path.resolve('seo/indexing-log');
 fs.mkdirSync(LOG_DIR, { recursive: true });

@@ -33,5 +33,5 @@ jobs:
 
       - name: Submit URLs to IndexNow (Bing / Yandex / IndexNow)
         env:
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'jcyb202620279f4a8e1c3b7d5024a6e9' }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'a7e4c91b202620278f3d6e5a9c1b4d82' }}
         run: node scripts/submit-indexnow.mjs --submit || true
