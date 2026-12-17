@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allAirports } from '../../data/airports/index';
+import { SITE } from '../../data/site';
+
+const title = '关于机场研报：研究定位、品牌隔离原则与数据核验标准｜机场研报';
+const description =
+  '了解机场研报（jichangyanbao.blog）的数据采集口径、自有品牌隔离制度、透明排序标准以及未核验字段标注原则。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/about/">
+  <div class="wrap" style="padding:28px 0 48px; max-width:860px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">关于我们</li>
+    </ol>
+    <h1 class="serif" style="font-size:2rem; margin:0 0 16px;">关于{SITE.brandCn}（jichangyanbao.blog）</h1>
+    <div class="prose" style="background:var(--surface-paper); border:1px solid var(--ink-graphite); padding:24px;">
+      <h2>一、平台定位</h2>
+      <p>机场研报是一个面向个人用户与开发者的网络服务研究与信息数据库，聚焦 2026–2027 年度的机场品牌档案、套餐价格核算、传输线路拓扑、AI 网络环境、全平台客户端教程及常见网络故障排查。</p>
+      <h2>二、品牌隔离与数据口径</h2>
+      <ul>
+        <li><strong>自有品牌档案优先</strong>：当前已建档 {allAirports.length} 家核验品牌，所有数据均源自项目自有正式品牌档案，支持动态持续扩充。</li>
+        <li><strong>严格品牌隔离</strong>：不搬运外部参考网站的品牌名单、评分、价格或推广链接。</li>
+        <li><strong>拒绝虚构数据</strong>：所有标价均明确标注“打折前”，未获书面或实测核验的线路类型、设备上限、节点倍率与退款条款一律如实标记为“待核验”。</li>
+        <li><strong>排序与成本分离</strong>：将品牌展示顺序与“每 GB 折算成本”数学排序分开呈现，确保决策透明。</li>
+      </ul>
+      <h2>三、技术栈与更新机制</h2>
+      <p>本站基于 Astro + TypeScript 构建为纯静态研究出版物，内置 Pagefind 中文全文检索引擎，并配置标准 XML Sitemap 与 IndexNow 增量通知接口。</p>
+    </div>
+  </div>
+</BaseLayout>

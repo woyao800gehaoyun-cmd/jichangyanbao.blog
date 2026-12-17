@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getAllPackages } from '../../data/airports/index';
+import { SITE } from '../../data/site';
+
+const allPackages = getAllPackages();
+const pkgArticles = (await getCollection('articles'))
+  .filter((a) => a.data.cluster === 'packages')
+  .sort((a, b) => a.data.code.localeCompare(b.data.code));
+
+const title = '机场套餐成本研究与实时报价总表（2026–2027）｜机场研报';
+const description =
+  '汇总月付、年付、不限时流量包的公开打折前报价、折合月费与每GB成本，并收录倍率研究、流量估算与退款政策专题报告。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: '套餐研究', item: `${SITE.domain}/packages/` }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/packages/" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:28px 0 44px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">套餐研究</li>
+    </ol>
+
+    <div class="section-kicker">
+      <div class="kicker-left">
+        <span class="kicker-num">PK</span>
+        <span class="kicker-label">Package Cost Research · 套餐成本研究</span>
+      </div>
+      <a href="/tools/" class="btn-terracotta">打开套餐对比与每GB计算器 →</a>
+    </div>
+
+    <h1 class="serif" style="font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 12px;">机场套餐成本研究</h1>
+    <p class="section-lead">
+      全库共收录 <strong>{allPackages.length}</strong> 个公开套餐档位。评估套餐真实性价比时，需同时核算标价、折合月费、节点倍率对有效流量的折损以及计费周期带来的风险敞口。
+    </p>
+
+    <div class="table-scroll" style="margin-bottom:32px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>周期</th>
+            <th>打折前价格</th>
+            <th>折合月均</th>
+            <th>标称流量</th>
+            <th>每 GB 成本</th>
+            <th>有效期</th>
+          </tr>
+        </thead>
+        <tbody>
+          {allPackages.map((p) => (
+            <tr>
+              <td><a href={`/brands/${p.brandSlug}/`}><strong>{p.brandName}</strong></a></td>
+              <td>{p.name}</td>
+              <td><span class="badge badge-moss">{p.billingType === 'monthly' ? '月付' : p.billingType === 'yearly' ? '年付' : '不限时'}</span></td>
+              <td class="mono">{p.priceLabel}</td>
+              <td class="mono">{p.monthlyEquivalentPrice !== null ? `¥${p.monthlyEquivalentPrice.toFixed(2)}` : '买断'}</td>
+              <td class="mono">{p.trafficLabel}</td>
+              <td class="mono">{p.pricePerGb !== null ? `¥${p.pricePerGb.toFixed(3)}` : '待核验'}</td>
+              <td>{p.validity}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-heading">套餐与计费专题研究文章（{pkgArticles.length} 篇）</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>编号</th><th>专题标题</th><th>核心结论</th></tr>
+        </thead>
+        <tbody>
+          {pkgArticles.map((a) => (
+            <tr>
+              <td class="mono" style="color:var(--accent-terracotta); font-weight:700;">{a.data.code}</td>
+              <td><a href={`/articles/${a.id}/`} class="link-inline">{a.data.h1}</a></td>
+              <td style="color:var(--ink-muted);">{a.data.answerFirst}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

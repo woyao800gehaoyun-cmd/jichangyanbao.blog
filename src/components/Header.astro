@@ -1,0 +1,60 @@
+---
+import { PRIMARY_NAV, SITE } from '../data/site';
+
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+---
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <a href="/" class="brand-lockup">
+        <span class="brand-name">{SITE.brandCn}</span>
+        <span class="brand-sub">{SITE.tagline}</span>
+      </a>
+      <div class="masthead-meta">
+        <span class="edition-tag mono">{SITE.edition}</span>
+        <button type="button" class="search-btn" id="open-search-btn" aria-label="站内全文搜索">
+          <span>检索数据库</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="主导航">
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list">
+        栏目目录 ▾
+      </button>
+      <ul class="nav-list" id="primary-nav-list">
+        {PRIMARY_NAV.map((item) => {
+          const isCurrent = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
+          return (
+            <li class="nav-item">
+              <a href={item.href} class="nav-link" aria-current={isCurrent ? 'page' : undefined}>
+                {item.label}
+              </a>
+              {item.children && item.children.length > 0 && (
+                <div class="nav-dropdown">
+                  {item.children.map((sub) => (
+                    <a href={sub.href}>{sub.label}</a>
+                  ))}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const navList = document.getElementById('primary-nav-list');
+  menuBtn?.addEventListener('click', () => {
+    const open = navList?.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>

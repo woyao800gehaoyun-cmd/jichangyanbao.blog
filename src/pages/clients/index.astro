@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.cluster === 'clients')
+  .sort((a, b) => a.data.code.localeCompare(b.data.code));
+
+const title = '客户端中心：Windows、macOS、Android、iOS与Linux代理教程｜机场研报';
+const description =
+  '覆盖 Clash Verge Rev、Clash Meta、v2rayN、v2rayNG、Shadowrocket（小火箭）、Quantumult X、Stash 与 sing-box 的全平台下载配置教程。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: '客户端中心', item: `${SITE.domain}/clients/` }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/clients/" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:28px 0 44px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">客户端中心</li>
+    </ol>
+
+    <div class="section-kicker">
+      <div class="kicker-left">
+        <span class="kicker-num">CLI</span>
+        <span class="kicker-label">Client Tutorials · 客户端中心</span>
+      </div>
+      <a href="/tools/#tool-client" class="btn-outline">打开客户端选择助手 →</a>
+    </div>
+
+    <h1 class="serif" style="font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 12px;">全平台代理客户端教程中心</h1>
+    <p class="section-lead">
+      按 Windows、macOS、Android、iOS、Linux 五大系统与核心客户端软件组织，提供从订阅导入、TUN 虚拟网卡、规则分流到故障定位的实操步骤。
+    </p>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>编号</th><th>教程标题</th><th>核心要点</th><th>更新日期</th></tr>
+        </thead>
+        <tbody>
+          {articles.map((a) => (
+            <tr>
+              <td class="mono" style="color:var(--accent-terracotta); font-weight:700;">{a.data.code}</td>
+              <td style="min-width:210px;"><a href={`/articles/${a.id}/`} class="link-inline">{a.data.h1}</a></td>
+              <td style="color:var(--ink-muted);">{a.data.answerFirst}</td>
+              <td class="mono" style="white-space:nowrap;">{a.data.updatedAt}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

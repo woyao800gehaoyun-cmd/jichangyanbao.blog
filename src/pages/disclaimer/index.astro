@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = '免责声明与推广披露｜机场研报';
+const description = '机场研报免责声明：透明披露推广合作关系、风险提示与不构成服务质量保证的边界说明。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/disclaimer/">
+  <div class="wrap" style="padding:28px 0 48px; max-width:860px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">免责声明</li>
+    </ol>
+    <h1 class="serif" style="font-size:2rem; margin:0 0 16px;">免责声明与推广披露</h1>
+    <div class="prose" style="background:var(--surface-paper); border:1px solid var(--ink-graphite); padding:24px;">
+      <p>最后更新：{SITE.updatedDate}</p>
+      <h2>1. 推广关系披露</h2>
+      <p>本站品牌档案中的部分官网注册链接包含推广邀请码（Affiliate Link）。若您通过相关链接下单，本站可能获得一定比例的推广佣金，但这不会增加您的购买价格，也不影响我们对每 GB 成本的客观公式计算与“待核验”字段的如实标注。</p>
+      <h2>2. 风险提示</h2>
+      <p>跨境网络代理服务属于高动态风险领域，可能面临线路波动、域名变更、政策变化或服务商停止运营等风险。我们强烈建议：<strong>优先选择月付小额试错，切勿将大额资金一次性押注于单一长周期套餐</strong>。</p>
+      <h2>3. 责任边界</h2>
+      <p>本站不对任何第三方服务商的可用性、速度、隐私保护或售后纠纷承担连带责任。</p>
+    </div>
+  </div>
+</BaseLayout>

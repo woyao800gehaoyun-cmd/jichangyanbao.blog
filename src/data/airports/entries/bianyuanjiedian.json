@@ -1,0 +1,55 @@
+{
+  "slug": "bianyuanjiedian",
+  "name": "边缘节点",
+  "code": "YB-BR-003",
+  "logo": "/logos/bianyuanjiedian.svg",
+  "description": "本期综合排名第 3：不玩复杂的五六档梯度拆包，直接给出 ¥25/月 100G（打折前）的克制型基础月付结构，定位明确偏向“省心固定月付、不愿在低价超售池里反复折腾”的务实用户。",
+  "official_url": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "register_url": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "promo_code": "xk808",
+  "pricing": "基础月付 ¥25/月 100G（打折前）",
+  "packages": [
+    {
+      "id": "byjd-basic",
+      "name": "基础套餐",
+      "priceCny": 25,
+      "priceLabel": "¥25 / 月（打折前）",
+      "trafficGb": 100,
+      "trafficLabel": "100G / 月",
+      "billingType": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": "待核验",
+      "validity": "30 天",
+      "featured": true,
+      "notes": "主打克制单一的 ¥25/100G 月付结构，叠加优惠码 xk808 降低实付门槛"
+    }
+  ],
+  "traffic": "基础月付 100G（其余高阶档位以官网为准）",
+  "traffic_period": "每月重置",
+  "billing_type": ["monthly"],
+  "route_type": "待核验",
+  "protocols": ["待核验（支持主流订阅格式）"],
+  "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN", "v2rayNG", "Stash", "sing-box"],
+  "ip_type": "待核验",
+  "refund_policy": "待核验（下单前请查阅官网服务条款）",
+  "advantages": [
+    "定价克制、不搞低价内卷套路，¥25/月 100G 规则一眼看懂，适合追求省心的上班族与开发者",
+    "结算可填优惠码 xk808，实际月付成本更友好",
+    "非常适合作为多机场主备组合里的固定 100G 独立通道"
+  ],
+  "limitations": [
+    "起步门槛 ¥25/月高于 ¥15–¥18 档位的入门品牌",
+    "当前已核验公开档位较少，暂未收录百元内年付小包或不限时包",
+    "底层线路、具体倍率与设备数上限待核验"
+  ],
+  "audience": ["每月稳定消耗 80G–100G、讨厌复杂套餐对比的务实用户", "想在光年梯/极连云之外配一条独立品牌备用线的用户"],
+  "ranking_basis": "排第 3 的核心原因：在纯月付阵营中定位最克制清晰，不靠极低价拉量，配合优惠码 xk808 后 100G 月付处于合理中位带；仅因缺乏年付/不限时形态排在光年梯、极连云之后，位列纯月付梯队领头羊。",
+  "source": "项目自有正式品牌档案与公开套餐报价单（打折前价格）",
+  "verification_status": "部分核验",
+  "last_verified": "2026-12-17",
+  "updated_at": "2026-12-17",
+  "display_order": 3,
+  "promotion_status": "active",
+  "cta_enabled": true
+}

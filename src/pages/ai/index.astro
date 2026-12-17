@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.cluster === 'ai')
+  .sort((a, b) => a.data.code.localeCompare(b.data.code));
+
+const title = 'AI网络研究：ChatGPT、Claude、Gemini 与 Codex 代理网络环境指南｜机场研报';
+const description =
+  '专注 AI 服务网络环境研究：覆盖 ChatGPT、Claude、Gemini、Codex 与 AI 编程工具的出口 IP 信誉、地区限制、分流规则与连接故障排查。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'AI网络研究', item: `${SITE.domain}/ai/` }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/ai/" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:28px 0 44px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">AI网络研究</li>
+    </ol>
+
+    <div class="section-kicker">
+      <div class="kicker-left">
+        <span class="kicker-num">AI</span>
+        <span class="kicker-label">AI Network Research · AI 网络环境</span>
+      </div>
+      <span class="mono" style="font-size:0.8rem;">专题研究：{articles.length} 篇</span>
+    </div>
+
+    <h1 class="serif" style="font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 12px;">AI 网络研究专题</h1>
+    <p class="section-lead">
+      大模型网页端与开发者 CLI 对出口 IP 稳定性、ASN 类型、地理位置一致性及 TLS/SSE 长连接有显著不同于普通网页浏览的敏感度。本栏目围绕主流 AI 平台逐一拆解网络配置要点。
+    </p>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>编号</th><th>AI 研究专题</th><th>核心研究结论</th><th>更新日期</th></tr>
+        </thead>
+        <tbody>
+          {articles.map((a) => (
+            <tr>
+              <td class="mono" style="color:var(--accent-terracotta); font-weight:700;">{a.data.code}</td>
+              <td style="min-width:200px;"><a href={`/articles/${a.id}/`} class="link-inline">{a.data.h1}</a></td>
+              <td style="color:var(--ink-muted);">{a.data.answerFirst}</td>
+              <td class="mono" style="white-space:nowrap;">{a.data.updatedAt}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

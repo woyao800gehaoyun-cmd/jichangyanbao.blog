@@ -1,0 +1,37 @@
+name: IndexNow Submit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/articles/**'
+      - 'src/data/airports/**'
+      - 'src/pages/**'
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site to generate fresh sitemap
+        run: npm run build
+
+      - name: Wait 30s for Cloudflare Pages propagation (non-blocking)
+        run: sleep 30
+
+      - name: Submit URLs to IndexNow (Bing / Yandex / IndexNow)
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'jcyb202620279f4a8e1c3b7d5024a6e9' }}
+        run: node scripts/submit-indexnow.mjs --submit || true

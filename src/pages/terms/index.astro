@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = '使用条款｜机场研报';
+const description = '机场研报（jichangyanbao.blog）使用条款：内容版权说明、数据引用规范与用户合规使用约定。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/terms/">
+  <div class="wrap" style="padding:28px 0 48px; max-width:860px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">使用条款</li>
+    </ol>
+    <h1 class="serif" style="font-size:2rem; margin:0 0 16px;">使用条款</h1>
+    <div class="prose" style="background:var(--surface-paper); border:1px solid var(--ink-graphite); padding:24px;">
+      <p>生效日期：{SITE.updatedDate}</p>
+      <h2>1. 研究内容用途</h2>
+      <p>本站所有文章、图表、工具与品牌档案均用于网络技术科普、套餐成本核算与客户端配置参考。访问者应自觉遵守所在国家或地区的法律法规。</p>
+      <h2>2. 原创版权</h2>
+      <p>本站原创研究文本、SVG 拓扑图解及代码结构归机场研报所有，未经许可禁止整站镜像或批量洗稿搬运。</p>
+      <h2>3. 报价变动说明</h2>
+      <p>第三方服务商可能随时调整套餐价格、流量额度、优惠码及服务条款，实际交易条件以服务商官网结算页面实时展示为准。</p>
+    </div>
+  </div>
+</BaseLayout>

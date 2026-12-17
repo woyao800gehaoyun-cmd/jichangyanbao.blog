@@ -1,0 +1,60 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>{SITE.brandCn} · {SITE.reportId}</h3>
+        <p style="margin:0 0 10px; font-size:0.88rem; color:var(--ink-muted);">
+          {SITE.brandCn}（jichangyanbao.blog）是以“数字研究所 × 数据出版物”方式组织的网络服务与机场信息数据库。坚持透明核验、品牌隔离、不虚构测速与数据可溯源原则。
+        </p>
+        <p class="mono" style="margin:0; font-size:0.78rem; color:var(--ink-subtle);">
+          最新核验：{SITE.updatedDate} · 全文检索：Pagefind · 静态托管：Cloudflare Pages
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>核心研究栏目</h3>
+        <ul class="footer-links">
+          <li><a href="/recommend/">机场推荐专题</a></li>
+          <li><a href="/rankings/">机场排行榜</a></li>
+          <li><a href="/brands/">品牌档案数据库</a></li>
+          <li><a href="/packages/">套餐成本研究</a></li>
+          <li><a href="/ai/">AI 网络研究</a></li>
+          <li><a href="/routes/">线路百科</a></li>
+          <li><a href="/clients/">客户端中心</a></li>
+          <li><a href="/protocols/">协议百科</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>工具与研究服务</h3>
+        <ul class="footer-links">
+          <li><a href="/tools/">交互研究工具中心</a></li>
+          <li><a href="/guides/">全部深度文章</a></li>
+          <li><a href="/troubleshooting/">故障排查手册</a></li>
+          <li><a href="/risk/">风险与动态观察</a></li>
+          <li><a href="/changelog/">版本与更新记录</a></li>
+          <li><a href="/corrections/">资料纠错入口</a></li>
+          <li><a href="/sitemap-index.xml">XML Sitemap</a></li>
+          <li><a href="/robots.txt">Robots.txt</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026–2027 {SITE.brandCn}（jichangyanbao.blog）</span>
+      <div class="footer-legal">
+        <a href="/about/">关于我们</a>
+        <a href="/privacy/">隐私政策</a>
+        <a href="/terms/">使用条款</a>
+        <a href="/disclaimer/">免责声明</a>
+        <a href="/corrections/">纠错</a>
+        <a href="/changelog/">更新记录</a>
+        <a href="/sitemap-index.xml">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>

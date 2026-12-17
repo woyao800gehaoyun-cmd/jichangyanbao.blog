@@ -1,0 +1,106 @@
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="search-dialog">
+    <div class="search-dialog-head">
+      <strong id="search-modal-title" class="mono" style="font-size:0.86rem;">全站研究库检索（Pagefind）</strong>
+      <button type="button" id="close-search-btn" class="btn-outline" style="padding:3px 10px; font-size:0.78rem;">ESC 关闭</button>
+    </div>
+    <div class="search-dialog-body">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="pagefind-query"
+          class="search-input"
+          placeholder="输入关键词：如 光年梯、不限时、Claude、Clash Verge、DNS、每GB成本..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="pagefind-status" class="mono" style="font-size:0.78rem; color:var(--ink-subtle); margin-bottom:8px;">
+        支持中文全文、品牌档案、套餐价格与专题文章检索。
+      </div>
+      <div id="pagefind-results"></div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const modal = document.getElementById('search-modal');
+    const openBtn = document.getElementById('open-search-btn');
+    const closeBtn = document.getElementById('close-search-btn');
+    const input = document.getElementById('pagefind-query');
+    const statusEl = document.getElementById('pagefind-status');
+    const resultsEl = document.getElementById('pagefind-results');
+    let pagefindModule = null;
+
+    async function loadPagefind() {
+      if (pagefindModule) return pagefindModule;
+      try {
+        pagefindModule = await import('/pagefind/pagefind.js');
+        await pagefindModule.init();
+        return pagefindModule;
+      } catch (err) {
+        statusEl.textContent = '提示：本地 dev 模式尚未生成 Pagefind 索引，请执行 npm run build 后通过 preview 或生产站点检索。';
+        return null;
+      }
+    }
+
+    function openModal() {
+      modal.classList.add('is-open');
+      setTimeout(() => input.focus(), 30);
+      loadPagefind();
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+    }
+
+    openBtn?.addEventListener('click', openModal);
+    closeBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.classList.contains('is-open')) closeModal();
+        else openModal();
+      } else if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+
+    let debounceTimer;
+    input?.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(async () => {
+        const q = input.value.trim();
+        if (!q) {
+          resultsEl.innerHTML = '';
+          statusEl.textContent = '支持中文全文、品牌档案、套餐价格与专题文章检索。';
+          return;
+        }
+        const pf = await loadPagefind();
+        if (!pf) return;
+        statusEl.textContent = `正在检索「${q}」...`;
+        const search = await pf.search(q);
+        if (!search.results.length) {
+          statusEl.textContent = `未找到与「${q}」匹配的记录，请尝试更换关键词（如：月付、年付、Clash、Claude、DNS）。`;
+          resultsEl.innerHTML = '';
+          return;
+        }
+        statusEl.textContent = `找到 ${search.results.length} 条研究记录（展示前 15 条）：`;
+        const slice = await Promise.all(search.results.slice(0, 15).map((r) => r.data()));
+        resultsEl.innerHTML = slice
+          .map(
+            (item) => `
+          <a class="search-result-item" href="${item.url}">
+            <div class="search-result-title">${item.meta?.title || item.url}</div>
+            <div class="search-result-excerpt">${item.excerpt || ''}</div>
+          </a>`
+          )
+          .join('');
+      }, 160);
+    });
+  })();
+</script>

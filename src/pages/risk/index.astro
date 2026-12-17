@@ -1,0 +1,536 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { allAirports } from '../../data/airports/index';
+import { SITE, RISK_OBSERVATIONS } from '../../data/site';
+
+interface RiskCase {
+  id: string;
+  name: string;
+  category: 'shutdown' | 'high-risk' | 'volatility';
+  statusLabel: string;
+  timeframe: string;
+  pattern: string;
+  summary: string;
+  lesson: string;
+}
+
+const HISTORICAL_CASES: RiskCase[] = [
+  {
+    id: 'RSK-H01',
+    name: 'RixCloud（后期改名 Tempest）',
+    category: 'shutdown',
+    statusLabel: '已确认永久关停',
+    timeframe: '2020 年底',
+    pattern: '高客单价老牌 · 不可抗力关停',
+    summary: '曾被圈内称为高价标杆的老牌机场，年付门槛高达数千元。2020 年底经历主体迁移与更名（Tempest）后不久，正式发布公告永久停止服务并关闭全部节点。',
+    lesson: '“价格贵 + 资历老”绝不等于永不跑路。即便是头部老牌，面对政策或上游不可抗力依然可能一夜谢幕，大额长周期预付风险极高。'
+  },
+  {
+    id: 'RSK-H02',
+    name: '速蛙云',
+    category: 'shutdown',
+    statusLabel: '已确认跑路 / 失联',
+    timeframe: '2022 年 7–8 月',
+    pattern: '重营销大流量 · 突发失联',
+    summary: '2020–2022 年间广告铺量极大、用户基数庞大的商业机场。2022 年夏突发全线节点失效、官网面板无法打开且运营团队失联，导致大量年付用户蒙受损失。',
+    lesson: '铺天盖地的推广广告与庞大用户量反而更容易成为风控焦点；看到密集返利拉新与年付大促时，应主动控制单次充值上限。'
+  },
+  {
+    id: 'RSK-H03',
+    name: 'Blinkload',
+    category: 'shutdown',
+    statusLabel: '已确认停服关闭',
+    timeframe: '2022 年 9 月',
+    pattern: '老牌 IEPL 专线 · 上游资源中断',
+    summary: '运营多年、口碑较好的老牌 IEPL 专线服务商。2022 年 9 月中旬因大陆侧资源不可抗力发布停服公告，短时间内全面关闭面板与订阅。',
+    lesson: '专线机场同样存在单点上游断供风险。任何时候都不要只把所有工作流押注在单一服务商上，必须保留第二套独立备用方案。'
+  },
+  {
+    id: 'RSK-H04',
+    name: '泡芙云（Paofu Cloud）',
+    category: 'shutdown',
+    statusLabel: '长期摆烂后彻底失联',
+    timeframe: '2025–2026 年',
+    pattern: '老牌慢性死亡 · 客服停摆 + 山寨泛滥',
+    summary: '约 2018 年成立的老牌机场，2025 年前后进入长期摆烂状态：官网频繁 404/500、节点大面积失修、工单无人回复，2025 年底至 2026 年多个面板彻底失联，且市面上出现多起同名仿冒站收割新手。',
+    lesson: '“慢性死亡”比一夜关站更具迷惑性。一旦发现工单连续数日无响应、节点修补停滞，切勿抱侥幸心理续费，也不要轻信搜索结果里的同名山寨站。'
+  },
+  {
+    id: 'RSK-H05',
+    name: '海豚云等仿冒山寨小站',
+    category: 'shutdown',
+    statusLabel: '典型快闪割韭菜（已跑路）',
+    timeframe: '2024 年前后',
+    pattern: '蹭老牌近似名 · 低价年付快闪',
+    summary: '借用知名老牌的近似名称建站引流，主打极低价年付或“不限速大流量”吸引新手下单，收割一波资金后迅速关站失联，让不少用户误以为是老牌出事。',
+    lesson: '下单前务必核对官网发布页与历史记录，对“名字高度撞车 + 刚开站就推超低价年付”的新站一律敬而远之。'
+  },
+  {
+    id: 'RSK-H06',
+    name: '海豚湾（历史争议观察）',
+    category: 'volatility',
+    statusLabel: '高波动 / 多次传闻预警',
+    timeframe: '2023–2024 年多次',
+    pattern: '入口频遭阻断 · 多次断连恐慌',
+    summary: '老牌机场，但在 2023–2024 年间多次出现官网打不开、入口被阻断需频繁更新订阅的情况，在社群多次触发“疑似跑路”讨论，随后通过换域与调整线路勉强维持。',
+    lesson: '高频换域与长时间断连本身就是高维护成本信号；即使最终没彻底关站，也应将其降级为非主力或仅按月观察。'
+  },
+  {
+    id: 'RSK-H07',
+    name: '几鸡（历史转型与动荡）',
+    category: 'volatility',
+    statusLabel: '低价模式难以为继 / 淡出主流',
+    timeframe: '历年多次转让与动荡',
+    pattern: '超低价福利路线 · 易炸线与易主',
+    summary: '早年凭借低价与签到福利吸引大量轻度用户，但长期低价难以覆盖稳定的中转与专线带宽成本，先后经历频繁炸线、业务调整与转让，逐渐淡出主流稳定推荐名单。',
+    lesson: '带宽与服务器是硬成本，明显违背成本常识的“白菜价无限流量”几乎必然伴随严重超售、晚高峰不可用或团队易主。'
+  },
+  {
+    id: 'RSK-H08',
+    name: '快闪“一元/永久无限流量”高危模式',
+    category: 'high-risk',
+    statusLabel: '高风险模式样本（严防）',
+    timeframe: '2024–2026 持续高发',
+    pattern: '反常识低价 · 永久/三年付圈钱',
+    summary: '市面上反复改头换面出现的快闪站：以 ¥1–¥5/月无限流量、¥50 买断永久套餐或“周年庆 3 折三年付”做诱饵，通常无独立售后群、只收不可撤回支付渠道，数周至数月即人间蒸发。',
+    lesson: '所有把“永久不倒”“无限流量”“超低价三年付”当卖点的机场，本质上都是在用高风险预付款赌流动性，切勿贪便宜入坑。'
+  }
+];
+
+const RISK_SIGNALS = [
+  { id: 'sig1', weight: 3, label: '官网 / 面板连续 48 小时以上 404 或 500，且无任何官方频道公告' },
+  { id: 'sig2', weight: 3, label: '官方 Telegram 交流群突然全员禁言、清空聊天记录或直接解散' },
+  { id: 'sig3', weight: 2, label: '非节假日突然推出“年付/两年付 3–5 折清仓大促”或大力推销大额永久包' },
+  { id: 'sig4', weight: 2, label: '全线超过 60% 节点持续超时 3 天以上，工单超过 72 小时无人回复' },
+  { id: 'sig5', weight: 2, label: '宣称“1–5 元无限流量”或明显违背带宽成本常识的永久不限量套餐' },
+  { id: 'sig6', weight: 1, label: '频繁更换未知第三方支付渠道，或突然取消月付只允许季付/年付下单' },
+  { id: 'sig7', weight: 1, label: '域名高频失效但从未提供官方防失联发布页，只能靠搜索引擎碰运气找新入口' }
+];
+
+const riskArticleSlugs = [
+  'airport-shutdown-risk-identification',
+  'airport-pitfalls-guide',
+  'airport-domain-change-guide',
+  'airport-refund-policy-comparison',
+  'unlimited-time-package-research',
+  'yearly-airport-guide'
+];
+
+const allArticles = await getCollection('articles');
+const riskArticles = riskArticleSlugs
+  .map((slug) => allArticles.find((a) => a.id === slug))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+const shutdownCount = HISTORICAL_CASES.filter((c) => c.category === 'shutdown').length;
+const highRiskCount = HISTORICAL_CASES.filter((c) => c.category !== 'shutdown').length;
+
+const title = '机场风险观察与跑路警示档案：历史停服案例、高危特征与自检台账｜机场研报';
+const description =
+  '汇总历史上公开确认跑路与停服的机场警示案例（RixCloud、速蛙云、Blinkload、泡芙云等）、高风险模式识别、7项交互式跑路风险自检工具以及自有收录品牌核验状态。';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+      { '@type': 'ListItem', position: 2, name: '风险观察', item: `${SITE.domain}/risk/` }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '服务商动态与风险观察',
+    description,
+    url: `${SITE.domain}/risk/`,
+    dateModified: SITE.updatedDate
+  }
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/risk/" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:28px 0 48px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">风险观察</li>
+    </ol>
+
+    <div class="section-kicker">
+      <div class="kicker-left">
+        <span class="kicker-num">RSK</span>
+        <span class="kicker-label">Risk &amp; Shutdown Dossier · 风险情报与跑路警示库</span>
+      </div>
+      <span class="mono" style="font-size:0.8rem;">最近更新：{SITE.updatedDate}</span>
+    </div>
+
+    <h1 class="serif" style="font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 12px;">服务商动态与风险观察</h1>
+    <p class="section-lead">
+      跨境代理行业没有“永不倒闭”的神话。本页坚持<strong>严格事实口径</strong>：一方面收录公开可查的历史停服、跑路与高波动警示案例，帮助读者看清常见收割套路；另一方面将<strong>自有收录品牌监测状态</strong>独立列账——无真实异常时如实记录“暂无异常”，绝不编造虚假预警。
+    </p>
+
+    <!-- 顶部 4 栏风险统计台账 -->
+    <div class="risk-metrics" role="region" aria-label="风险数据库统计">
+      <div class="rm-cell">
+        <div class="rm-val mono" style="color:var(--accent-terracotta);">{shutdownCount}</div>
+        <div class="rm-label">已建档历史跑路 / 停服案例</div>
+        <div class="rm-note">均为公开可查历史事件</div>
+      </div>
+      <div class="rm-cell">
+        <div class="rm-val mono">{highRiskCount}</div>
+        <div class="rm-label">高波动 / 高危模式观察样本</div>
+        <div class="rm-note">慢死、易主、快闪与山寨</div>
+      </div>
+      <div class="rm-cell">
+        <div class="rm-val mono" style="color:var(--accent-moss);">{allAirports.length} / {allAirports.length}</div>
+        <div class="rm-label">自有收录品牌核验状态</div>
+        <div class="rm-note">暂无确认停服或跑路事件</div>
+      </div>
+      <div class="rm-cell">
+        <div class="rm-val mono" style="font-size:1.3rem;">{SITE.updatedDate}</div>
+        <div class="rm-label">台账最近复核日期</div>
+        <div class="rm-note">支持用户提交可核实线索</div>
+      </div>
+    </div>
+
+    <!-- 一、历史跑路与高风险机场警示档案 -->
+    <section class="research-section" style="padding-top:28px;">
+      <div class="section-kicker">
+        <div class="kicker-left">
+          <span class="kicker-num">01</span>
+          <span class="kicker-label">Historical Shutdown Archive · 历史跑路与风险警示档案</span>
+        </div>
+        <div class="case-filters" id="risk-case-filters" role="group" aria-label="案例类型筛选">
+          <button type="button" class="rf-btn is-active" data-cat="all">全部样本 ({HISTORICAL_CASES.length})</button>
+          <button type="button" class="rf-btn" data-cat="shutdown">已确认跑路 / 停服 ({shutdownCount})</button>
+          <button type="button" class="rf-btn" data-cat="high-risk">高危模式</button>
+          <button type="button" class="rf-btn" data-cat="volatility">历史高波动 / 争议</button>
+        </div>
+      </div>
+
+      <h2 class="section-heading">典型跑路、停服与高风险机场复盘</h2>
+      <p class="section-lead">
+        以下案例均根据公开社群公告与行业历史记录整理，仅用于风险教育与模式复盘，不涉及未证实传言。
+      </p>
+
+      <div class="table-scroll">
+        <table class="data-table" id="risk-cases-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>名称 / 模式</th>
+              <th>状态定性</th>
+              <th>发生时间</th>
+              <th>事件经过与典型前兆</th>
+              <th>避坑复盘要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            {HISTORICAL_CASES.map((c) => (
+              <tr data-cat={c.category}>
+                <td class="mono" style="color:var(--accent-terracotta); font-weight:700; white-space:nowrap;">{c.id}</td>
+                <td style="min-width:150px;">
+                  <strong>{c.name}</strong>
+                  <div class="mono" style="font-size:0.74rem; color:var(--ink-subtle); margin-top:3px;">{c.pattern}</div>
+                </td>
+                <td style="white-space:nowrap;">
+                  <span class={`badge ${c.category === 'shutdown' ? 'badge-terracotta' : c.category === 'high-risk' ? 'badge-terracotta' : 'badge-sage'}`}>
+                    {c.statusLabel}
+                  </span>
+                </td>
+                <td class="mono" style="white-space:nowrap;">{c.timeframe}</td>
+                <td style="color:var(--ink-muted); min-width:240px;">{c.summary}</td>
+                <td style="min-width:220px;">{c.lesson}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 二、交互式 7 项跑路风险自检打分器 -->
+    <section class="research-section">
+      <div class="section-kicker">
+        <div class="kicker-left">
+          <span class="kicker-num">02</span>
+          <span class="kicker-label">Interactive Self-Check · 跑路前兆 7 项自检评估</span>
+        </div>
+        <button type="button" id="reset-risk-check" class="btn-outline mono" style="font-size:0.78rem; padding:4px 10px;">重置勾选</button>
+      </div>
+
+      <h2 class="section-heading">你手头正在用的机场有跑路风险吗？（实时自检）</h2>
+      <p class="section-lead">
+        勾选你当前在某家机场上遇到的真实异常，系统会按历史跑路前兆权重即时输出风险评级与止损动作。
+      </p>
+
+      <div class="checker-box">
+        <div class="checker-list" id="risk-checker-list">
+          {RISK_SIGNALS.map((sig) => (
+            <label class="checker-item">
+              <input type="checkbox" value={sig.weight} />
+              <span>
+                <strong class="mono" style="color:var(--accent-terracotta); margin-right:6px;">+{sig.weight}分</strong>
+                {sig.label}
+              </span>
+            </label>
+          ))}
+        </div>
+
+        <div class="checker-verdict" id="risk-verdict">
+          <div class="mono" style="font-size:0.78rem; color:var(--accent-moss); font-weight:700;">当前自检评分：0 / 14 分（正常观察区间）</div>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--ink-muted);">
+            暂未勾选异常信号。即便目前一切正常，也建议坚持“主力月付 + 独立备用线”的基本风控结构，切勿把大额预算一次压在单家服务商上。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、自有 6 家收录品牌监测状态 -->
+    <section class="research-section">
+      <div class="section-kicker">
+        <div class="kicker-left">
+          <span class="kicker-num">03</span>
+          <span class="kicker-label">Owned Database Status · 本站自有收录品牌核验状态</span>
+        </div>
+        <a href="/brands/" class="link-inline">进入品牌档案库 →</a>
+      </div>
+
+      <h2 class="section-heading">首批 6 家自有收录品牌监测台账</h2>
+      <p class="section-lead">
+        本站收录品牌按 1–6 综合顺序列示；以下监测状态均基于最近核验日期，未发现停服或跑路事件即如实标为“正常建档 / 暂无异常记录”。
+      </p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>档案状态</th>
+              <th>监测结论</th>
+              <th>风控建议</th>
+              <th>最近核验</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allAirports.map((b, idx) => (
+              <tr>
+                <td class="mono" style="font-weight:700; color:var(--accent-terracotta);">#{idx + 1}</td>
+                <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                <td><span class="badge badge-moss">{b.verification_status}</span></td>
+                <td>暂无确认停服或跑路记录</td>
+                <td style="color:var(--ink-muted); font-size:0.86rem;">
+                  {b.billing_type.includes('one-time') || b.billing_type.includes('yearly')
+                    ? '支持月付/年付/不限时，建议先小额月付验证再考虑年付或不限时包'
+                    : '纯月付结构，天然隔离长周期预付沉没风险'}
+                </td>
+                <td class="mono" style="white-space:nowrap;">{b.last_verified}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 四、核验与监测时间轴 -->
+    <section class="research-section">
+      <div class="section-kicker">
+        <div class="kicker-left">
+          <span class="kicker-num">04</span>
+          <span class="kicker-label">Audit Timeline · 核验与监测时间轴</span>
+        </div>
+        <a href="/corrections/" class="link-inline">提交异常线索与纠错 →</a>
+      </div>
+
+      <div style="background:var(--surface-paper); border:2px solid var(--ink-graphite); padding:20px 24px;">
+        {RISK_OBSERVATIONS.map((ev) => (
+          <div style="padding:12px 0; border-bottom:1px solid var(--rule-hairline);">
+            <div class="mono" style="font-size:0.78rem; color:var(--accent-terracotta); font-weight:700;">
+              {ev.date} · {ev.type === 'verification' ? '资料核验' : '监测状态'}
+            </div>
+            <h3 style="margin:4px 0 6px; font-size:1.02rem;">{ev.title}</h3>
+            <p style="margin:0; color:var(--ink-muted); font-size:0.9rem;">{ev.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 五、风险控制必读万字专题 -->
+    <section style="padding-top:28px;">
+      <div class="section-kicker">
+        <div class="kicker-left">
+          <span class="kicker-num">05</span>
+          <span class="kicker-label">Deep Guides · 风险控制必读深度专题</span>
+        </div>
+        <a href="/guides/" class="link-inline">浏览全部文章 →</a>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>编号</th><th>专题报告</th><th>核心风控结论（Answer-First）</th></tr>
+          </thead>
+          <tbody>
+            {riskArticles.map((art) => (
+              <tr>
+                <td class="mono" style="color:var(--accent-terracotta); font-weight:700; white-space:nowrap;">{art.data.code}</td>
+                <td style="min-width:210px;"><a href={`/articles/${art.id}/`} class="link-inline">{art.data.h1}</a></td>
+                <td style="color:var(--ink-muted);">{art.data.answerFirst}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    // 1. Case category filter
+    const filterBar = document.getElementById('risk-case-filters');
+    const rows = document.querySelectorAll('#risk-cases-table tbody tr');
+    filterBar?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.rf-btn');
+      if (!btn) return;
+      const cat = btn.getAttribute('data-cat');
+      filterBar.querySelectorAll('.rf-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      rows.forEach((tr) => {
+        tr.style.display = cat === 'all' || tr.getAttribute('data-cat') === cat ? '' : 'none';
+      });
+    });
+
+    // 2. Interactive risk self-check scorer
+    const list = document.getElementById('risk-checker-list');
+    const verdict = document.getElementById('risk-verdict');
+    const resetBtn = document.getElementById('reset-risk-check');
+
+    function updateScore() {
+      const boxes = list.querySelectorAll('input[type="checkbox"]');
+      let score = 0;
+      boxes.forEach((b) => {
+        if (b.checked) score += parseInt(b.value, 10) || 0;
+      });
+
+      if (score === 0) {
+        verdict.style.borderLeftColor = 'var(--accent-moss)';
+        verdict.innerHTML = `
+          <div class="mono" style="font-size:0.8rem; color:var(--accent-moss); font-weight:700;">当前自检评分：0 / 14 分（正常观察区间）</div>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--ink-muted);">暂未勾选异常信号。即便目前一切正常，也建议坚持“主力月付 + 独立备用线”的基本风控结构，切勿把大额预算一次压在单家服务商上。</p>`;
+      } else if (score <= 3) {
+        verdict.style.borderLeftColor = '#9b7b2f';
+        verdict.innerHTML = `
+          <div class="mono" style="font-size:0.8rem; color:#8a6b20; font-weight:700;">当前自检评分：${score} / 14 分（轻度警惕 · 建议暂停长周期续费）</div>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--ink-muted);">已出现早期波动或运营承压迹象。建议：立即停止参与任何年付/季付大促，改回按月观察，并提前准备第二家独立备用订阅（如百元内不限时流量包）。</p>`;
+      } else if (score <= 6) {
+        verdict.style.borderLeftColor = 'var(--accent-terracotta)';
+        verdict.innerHTML = `
+          <div class="mono" style="font-size:0.8rem; color:var(--accent-terracotta); font-weight:700;">当前自检评分：${score} / 14 分（中高度风险 · 尽快迁移主力流量）</div>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--ink-muted);">多重异常叠加，已接近“慢性摆烂”或上游失血区间。建议：切勿再充值，导出常用分流规则，将工作与 AI 主力流量切换至其他正常服务商。</p>`;
+      } else {
+        verdict.style.borderLeftColor = '#a32a2a';
+        verdict.innerHTML = `
+          <div class="mono" style="font-size:0.8rem; color:#a32a2a; font-weight:700;">当前自检评分：${score} / 14 分（极高危预警 · 高度疑似跑路前夜或已失联）</div>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--ink-muted);">符合历史跑路案例的典型收尾特征。请立即止损，切勿听信“充值解冻/换新站重新买年付”的二次收割话术，并第一时间更换在其他平台复用过的相同密码。</p>`;
+      }
+    }
+
+    list?.addEventListener('change', updateScore);
+    resetBtn?.addEventListener('click', () => {
+      list.querySelectorAll('input[type="checkbox"]').forEach((b) => (b.checked = false));
+      updateScore();
+    });
+  })();
+</script>
+
+<style>
+  .risk-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 2px solid var(--ink-graphite);
+    border-bottom: 2px solid var(--ink-graphite);
+    background: var(--surface-paper);
+    margin-bottom: 12px;
+  }
+  .rm-cell {
+    padding: 18px 16px;
+    border-right: 1px solid var(--rule-hairline);
+  }
+  .rm-cell:last-child {
+    border-right: none;
+  }
+  .rm-val {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .rm-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-graphite);
+  }
+  .rm-note {
+    font-size: 0.76rem;
+    color: var(--ink-subtle);
+    margin-top: 2px;
+  }
+  @media (max-width: 820px) {
+    .risk-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .rm-cell {
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+  }
+  .case-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rf-btn {
+    appearance: none;
+    border: 1px solid var(--ink-graphite);
+    background: var(--surface-paper);
+    color: var(--ink-graphite);
+    padding: 5px 11px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .rf-btn.is-active {
+    background: var(--ink-graphite);
+    color: var(--surface-paper);
+  }
+  .checker-box {
+    background: var(--surface-paper);
+    border: 2px solid var(--ink-graphite);
+    padding: clamp(16px, 2.6vw, 24px);
+  }
+  .checker-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px 18px;
+    margin-bottom: 16px;
+  }
+  .checker-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bg-ceramic);
+    border: 1px solid var(--rule-hairline);
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .checker-item input {
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .checker-verdict {
+    padding: 14px 16px;
+    background: var(--bg-ceramic);
+    border: 1px solid var(--ink-graphite);
+    border-left: 4px solid var(--accent-moss);
+  }
+</style>

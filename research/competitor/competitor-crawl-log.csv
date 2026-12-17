@@ -1,0 +1,72 @@
+﻿url,http_status,crawl_status,note
+https://airpoty.co/robots.txt,200,已成功抓取,len=228
+https://airpoty.co/sitemap.xml,404,未能访问,len=42529
+https://airpoty.co/sitemap_index.xml,404,未能访问,len=42529
+https://airpoty.co/sitemap-index.xml,200,已成功抓取,len=224
+https://airpoty.co/rss.xml,200,已成功抓取,len=16613
+https://airpoty.co/sitemap-0.xml,200,已成功抓取,len=13513
+https://airpoty.co/,200,已成功抓取,len=8041; h1=1; h2=13
+https://airpoty.co/about/,200,已成功抓取,len=2459; h1=1; h2=9
+https://airpoty.co/ai/,200,已成功抓取,len=3016; h1=1; h2=8
+https://airpoty.co/ai/ai-airport-guide/,200,已成功抓取,len=9778; h1=1; h2=15
+https://airpoty.co/ai/chatgpt-airport-guide/,200,已成功抓取,len=10274; h1=1; h2=15
+https://airpoty.co/ai/claude-airport-guide/,200,已成功抓取,len=7728; h1=1; h2=15
+https://airpoty.co/ai/gemini-airport-guide/,200,已成功抓取,len=7828; h1=1; h2=14
+https://airpoty.co/authors/airpoty/,200,已成功抓取,len=9221; h1=1; h2=5
+https://airpoty.co/blog/,200,已成功抓取,len=4038; h1=1; h2=16
+https://airpoty.co/blog/page/2/,200,已成功抓取,len=4031; h1=1; h2=16
+https://airpoty.co/blog/page/3/,200,已成功抓取,len=3945; h1=1; h2=16
+https://airpoty.co/blog/page/4/,200,已成功抓取,len=2479; h1=1; h2=8
+https://airpoty.co/clients/,200,已成功抓取,len=3778; h1=1; h2=11
+https://airpoty.co/clients/clash-android-which/,200,已成功抓取,len=7340; h1=1; h2=13
+https://airpoty.co/clients/clash-guide/,200,已成功抓取,len=7785; h1=1; h2=15
+https://airpoty.co/clients/clash-ios-which/,200,已成功抓取,len=7274; h1=1; h2=13
+https://airpoty.co/clients/clash-macos-which/,200,已成功抓取,len=7651; h1=1; h2=13
+https://airpoty.co/clients/clash-windows-which/,200,已成功抓取,len=7752; h1=1; h2=13
+https://airpoty.co/clients/shadowrocket-guide/,200,已成功抓取,len=7215; h1=1; h2=14
+https://airpoty.co/clients/v2rayn-guide/,200,已成功抓取,len=7661; h1=1; h2=15
+https://airpoty.co/compare/,200,已成功抓取,len=5221; h1=1; h2=5
+https://airpoty.co/compare/ermaoyun-vs-edgenova/,200,已成功抓取,len=3623; h1=1; h2=10
+https://airpoty.co/compare/kuaili-vs-kexinyun/,200,已成功抓取,len=3448; h1=1; h2=10
+https://airpoty.co/contact/,200,已成功抓取,len=1934; h1=1; h2=7
+https://airpoty.co/knowledge/,200,已成功抓取,len=2978; h1=1; h2=9
+https://airpoty.co/knowledge/how-to-judge-airport-lines/,200,已成功抓取,len=6969; h1=1; h2=14
+https://airpoty.co/knowledge/more-nodes-better/,200,已成功抓取,len=6846; h1=1; h2=15
+https://airpoty.co/knowledge/what-is-airport-client/,200,已成功抓取,len=6643; h1=1; h2=14
+https://airpoty.co/knowledge/what-is-airport-proxy/,200,已成功抓取,len=6327; h1=1; h2=14
+https://airpoty.co/knowledge/what-is-iepl/,200,已成功抓取,len=6945; h1=1; h2=14
+https://airpoty.co/network/,200,已成功抓取,len=2590; h1=1; h2=7
+https://airpoty.co/network/low-latency-slow-speed/,200,已成功抓取,len=6451; h1=1; h2=16
+https://airpoty.co/network/node-connected-no-internet/,200,已成功抓取,len=7512; h1=1; h2=17
+https://airpoty.co/network/subscription-update-failed/,200,已成功抓取,len=7286; h1=1; h2=17
+https://airpoty.co/news/,200,已成功抓取,len=2370; h1=1; h2=6
+https://airpoty.co/news/airport-market-2026-h2/,200,已成功抓取,len=6442; h1=1; h2=16
+https://airpoty.co/news/airport-shutdown-warning-signs/,200,已成功抓取,len=6159; h1=1; h2=15
+https://airpoty.co/privacy/,200,已成功抓取,len=2043; h1=1; h2=9
+https://airpoty.co/providers/,200,已成功抓取,len=8325; h1=1; h2=20
+https://airpoty.co/providers/dalaoyun/,200,已成功抓取,len=4987; h1=1; h2=13
+https://airpoty.co/providers/edgenova/,200,已成功抓取,len=4450; h1=1; h2=14
+https://airpoty.co/providers/ermaoyun/,200,已成功抓取,len=4471; h1=1; h2=14
+https://airpoty.co/providers/huanqiuti/,200,已成功抓取,len=5357; h1=1; h2=13
+https://airpoty.co/providers/kexinyun/,200,已成功抓取,len=4015; h1=1; h2=14
+https://airpoty.co/providers/kuaili/,200,已成功抓取,len=3904; h1=1; h2=14
+https://airpoty.co/providers/kunpeng/,200,已成功抓取,len=4362; h1=1; h2=13
+https://airpoty.co/providers/liulianyun/,200,已成功抓取,len=5244; h1=1; h2=14
+https://airpoty.co/providers/shandianshu/,200,已成功抓取,len=5153; h1=1; h2=14
+https://airpoty.co/providers/shenxing/,200,已成功抓取,len=5065; h1=1; h2=14
+https://airpoty.co/providers/shunyun/,200,已成功抓取,len=4327; h1=1; h2=13
+https://airpoty.co/providers/sujie/,200,已成功抓取,len=3793; h1=1; h2=13
+https://airpoty.co/providers/suwangyun/,200,已成功抓取,len=5849; h1=1; h2=14
+https://airpoty.co/providers/yunjiexian/,200,已成功抓取,len=5237; h1=1; h2=14
+https://airpoty.co/providers/yuntu/,200,已成功抓取,len=4830; h1=1; h2=14
+https://airpoty.co/recommend/,200,已成功抓取,len=12690; h1=1; h2=11
+https://airpoty.co/recommend/beginner-first-airport/,200,已成功抓取,len=6724; h1=1; h2=14
+https://airpoty.co/recommend/budget-airport-picks/,200,已成功抓取,len=9210; h1=1; h2=16
+https://airpoty.co/recommend/stable-airport-2026/,200,已成功抓取,len=6686; h1=1; h2=14
+https://airpoty.co/recommend/unlimited-time-plans/,200,已成功抓取,len=6601; h1=1; h2=15
+https://airpoty.co/reviews/,200,已成功抓取,len=4524; h1=1; h2=16
+https://airpoty.co/reviews/dalaoyun-review/,200,已成功抓取,len=8239; h1=1; h2=17
+https://airpoty.co/reviews/edgenova-review/,200,已成功抓取,len=7644; h1=1; h2=17
+https://airpoty.co/reviews/ermaoyun-review/,200,已成功抓取,len=7617; h1=1; h2=17
+https://airpoty.co/reviews/huanqiuti-review/,200,已成功抓取,len=9802; h1=1; h2=17
+https://airpoty.co/reviews/kexinyun-review/,200,已成功抓取,len=8011; h1=1; h2=16

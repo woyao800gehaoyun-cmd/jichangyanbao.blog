@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  allAirports,
+  getAirportsByCostEfficiency,
+  getAllPackages,
+  getBestCostPerGb,
+  getLowestMonthlyPrice
+} from '../../data/airports/index';
+import { SITE } from '../../data/site';
+
+const byCost = getAirportsByCostEfficiency();
+const allPkgs = getAllPackages();
+const monthlyPkgs = allPkgs.filter((p) => p.billingType === 'monthly' && p.pricePerGb !== null).sort((a, b) => (a.pricePerGb ?? 999) - (b.pricePerGb ?? 999));
+const yearlyPkgs = allPkgs.filter((p) => p.billingType === 'yearly');
+const onetimePkgs = allPkgs.filter((p) => p.billingType === 'one-time');
+
+const title = '2026–2027年机场排行榜：多维透明排序与成本效率对照｜机场研报';
+const description =
+  '将“品牌展示顺序”与“每GB折算成本效率排序”严格分离，提供综合、性价比、月付、年付、不限时多维排行榜，不虚构任何未实测跑分。';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+      { '@type': 'ListItem', position: 2, name: '机场排行榜', item: `${SITE.domain}/rankings/` }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026–2027年机场每GB成本效率排行榜',
+    numberOfItems: byCost.length,
+    itemListElement: byCost.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      url: `${SITE.domain}/brands/${b.slug}/`
+    }))
+  }
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/rankings/" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:28px 0 44px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">机场排行榜</li>
+    </ol>
+
+    <div class="section-kicker">
+      <div class="kicker-left">
+        <span class="kicker-num">RK</span>
+        <span class="kicker-label">Multi-Dimension Rankings · 多维透明榜单</span>
+      </div>
+    </div>
+
+    <h1 class="serif" style="font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 12px;">2026–2027年机场排行榜</h1>
+    <p class="section-lead">
+      本页严格遵守“品牌档案展示排序”与“量化成本效率排名”分离原则：不打主观五星，不虚构测速排名，每一项排行均附带可复算的公式与数据来源。
+    </p>
+
+    <section id="overall" class="research-section" style="padding-top:14px;">
+      <h2 class="section-heading">一、综合推荐排序（按计费形态完整度与门槛均衡度）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>起步月付</th>
+              <th>计费形态</th>
+              <th>核验透明排序依据</th>
+              <th>档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {allAirports.map((b, i) => (
+              <tr>
+                <td class="mono" style="font-weight:700; color:var(--accent-terracotta);">#{i + 1}</td>
+                <td><strong>{b.name}</strong></td>
+                <td class="mono">¥{getLowestMonthlyPrice(b)}/月起</td>
+                <td>{b.billing_type.map((t) => (t === 'monthly' ? '月付' : t === 'yearly' ? '年付' : '不限时')).join(' + ')}</td>
+                <td style="color:var(--ink-muted);">{b.ranking_basis}</td>
+                <td><a href={`/brands/${b.slug}/`} class="link-inline">档案 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="cost" class="research-section">
+      <h2 class="section-heading">二、每 GB 成本效率排行（纯数学公式自动排序）</h2>
+      <p class="section-lead">按各品牌最优标称档位的「打折前价格 ÷ 总可用 GB」由低到高自动计算，与编辑展示顺序独立。</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>成本排名</th>
+              <th>品牌</th>
+              <th>最优每 GB 单价（打折前）</th>
+              <th>优惠码</th>
+              <th>档案入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byCost.map((b, i) => {
+              const best = getBestCostPerGb(b);
+              return (
+                <tr>
+                  <td class="mono" style="font-weight:700; color:var(--accent-moss);">C-{i + 1}</td>
+                  <td><strong>{b.name}</strong></td>
+                  <td class="mono">{best !== null ? `¥${best.toFixed(3)} / GB` : '待核验'}</td>
+                  <td class="mono"><span class="badge badge-sage">{b.promo_code}</span></td>
+                  <td><a href={`/brands/${b.slug}/`} class="link-inline">查看全部档位 →</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="monthly" class="research-section">
+      <h2 class="section-heading">三、月付套餐单价榜（Top 10）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>标价（打折前）</th>
+              <th>月流量</th>
+              <th>每 GB 成本</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monthlyPkgs.slice(0, 10).map((p) => (
+              <tr>
+                <td><a href={`/brands/${p.brandSlug}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.name}</td>
+                <td class="mono">{p.priceLabel}</td>
+                <td class="mono">{p.trafficLabel}</td>
+                <td class="mono">¥{p.pricePerGb?.toFixed(3)} / GB</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="yearly" class="research-section">
+      <h2 class="section-heading">四、年付小包与不限时流量包汇总</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>类型</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>打折前标价</th>
+              <th>流量规则</th>
+              <th>折算每 GB</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...yearlyPkgs, ...onetimePkgs].map((p) => (
+              <tr>
+                <td><span class="badge badge-moss">{p.billingType === 'yearly' ? '限时年付' : '不限时买断'}</span></td>
+                <td><a href={`/brands/${p.brandSlug}/`}><strong>{p.brandName}</strong></a></td>
+                <td>{p.name}</td>
+                <td class="mono">{p.priceLabel}</td>
+                <td>{p.trafficLabel}</td>
+                <td class="mono">¥{p.pricePerGb?.toFixed(3)} / GB</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="stability" style="padding-top:26px;">
+      <h2 class="section-heading">五、稳定性、中转、BGP 与直连说明</h2>
+      <p class="section-lead">
+        当前首批 6 家品牌公开报价单未书面披露底层线路架构（中转 / BGP / 直连 / IPLC），本库拒绝凭猜测将其强行归类为“专线榜”或“BGP榜”。如需了解各类线路的客观辨别方法与晚高峰稳定性评估标准，请查阅 <a href="/routes/" class="link-inline">线路百科中心</a> 与 <a href="/articles/stable-airport-guide/" class="link-inline">稳定机场推荐指南</a>。
+      </p>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = '404 页面未找到｜机场研报';
+const description = '您访问的研究档案或专题页面不存在，请返回首页或使用 Ctrl+K 全文检索。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/404/" noindex={true}>
+  <div class="wrap" style="padding:56px 0 72px; max-width:720px;">
+    <div style="background:var(--surface-paper); border:2px solid var(--ink-graphite); padding:32px;">
+      <p class="mono" style="margin:0 0 8px; color:var(--accent-terracotta); font-weight:700;">HTTP 404 · DOSSIER NOT FOUND</p>
+      <h1 class="serif" style="margin:0 0 12px; font-size:2rem;">未找到对应的研究档案</h1>
+      <p style="color:var(--ink-muted); margin:0 0 22px;">
+        该链接可能已调整或拼写有误。您可以按 <kbd>Ctrl+K</kbd> 检索全站数据库，或从以下核心入口继续浏览：
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="/" class="btn-terracotta">返回年度报告首页</a>
+        <a href="/brands/" class="btn-outline">品牌档案库</a>
+        <a href="/guides/" class="btn-outline">全部研究文章</a>
+        <a href="/tools/" class="btn-outline">交互工具中心</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

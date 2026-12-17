@@ -1,0 +1,511 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RouteDiagramSvg from '../../components/RouteDiagramSvg.astro';
+import { getAllPackages } from '../../data/airports/index';
+import { SITE } from '../../data/site';
+
+const allPackages = getAllPackages();
+
+const title = '机场套餐与网络研究工具中心：对比器、每GB计算器与流量估算｜机场研报';
+const description =
+  '机场研报交互工具中心：支持 2–5 个套餐横向对比、每GB有效成本计算（含倍率折损）、月度流量估算器、交互线路图解与全平台客户端选择助手。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: '交互研究工具', item: `${SITE.domain}/tools/` }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/tools/" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:28px 0 48px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">交互研究工具中心</li>
+    </ol>
+
+    <div class="section-kicker">
+      <div class="kicker-left">
+        <span class="kicker-num">LAB</span>
+        <span class="kicker-label">Interactive Research Tools · 交互研究工具</span>
+      </div>
+      <span class="mono" style="font-size:0.8rem;">5 项真实可运行工具 · 实时联动品牌数据库</span>
+    </div>
+
+    <h1 class="serif" style="font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 12px;">套餐与网络数据研究工具中心</h1>
+    <p class="section-lead">
+      所有工具均基于本站真实核验套餐数据库与公开网络估算模型运行，无装饰性假按钮。
+    </p>
+
+    <nav class="tool-jump mono" aria-label="工具快速跳转">
+      <a href="#tool-compare">01 套餐对比器 (2–5项)</a>
+      <a href="#tool-cost">02 每GB成本计算器</a>
+      <a href="#tool-traffic">03 流量使用估算器</a>
+      <a href="#tool-route">04 线路交互图解</a>
+      <a href="#tool-client">05 客户端选择助手</a>
+    </nav>
+
+    <!-- Tool 1: 机场套餐对比工具 -->
+    <section id="tool-compare" class="tool-block">
+      <div class="tool-head">
+        <span class="kicker-num">TOOL-01</span>
+        <h2 class="serif">机场套餐对比工具（支持选择 2–5 个套餐）</h2>
+      </div>
+      <p class="tool-desc">勾选 2 至 5 个核验套餐，实时生成价格、月流量、计费周期、倍率、每 GB 成本、设备上限、线路、协议与退款条款的横向对比表。</p>
+
+      <div class="compare-picker" id="compare-picker">
+        {allPackages.map((pkg, idx) => (
+          <label class="picker-chip">
+            <input
+              type="checkbox"
+              name="compare-pkg"
+              value={pkg.id}
+              checked={idx === 0 || idx === 5 || idx === 11}
+            />
+            <span><strong>{pkg.brandName}</strong> · {pkg.name} ({pkg.priceLabel.replace('（打折前）', '')})</span>
+          </label>
+        ))}
+      </div>
+
+      <div id="compare-hint" class="mono" style="font-size:0.8rem; color:var(--accent-terracotta); margin:8px 0 12px;"></div>
+      <div class="table-scroll" id="compare-output"></div>
+    </section>
+
+    <!-- Tool 2: 每GB成本计算器 -->
+    <section id="tool-cost" class="tool-block">
+      <div class="tool-head">
+        <span class="kicker-num">TOOL-02</span>
+        <h2 class="serif">每 GB 有效成本计算器</h2>
+      </div>
+      <p class="tool-desc">支持月付、年付、一次性流量包，结合优惠折扣与节点倍率（如 1.5x / 2x）计算真实到手每 GB 单价。</p>
+
+      <div class="calc-grid">
+        <label class="field">
+          <span>计费周期</span>
+          <select id="cost-cycle">
+            <option value="monthly">月付套餐（按月重置）</option>
+            <option value="yearly">年付套餐（12 个月总计）</option>
+            <option value="one-time">一次性不限时流量包</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>标价金额（元 / RMB）</span>
+          <input type="number" id="cost-price" value="89" min="1" step="0.1" />
+        </label>
+        <label class="field">
+          <span id="cost-traffic-label">单月流量或总流量（GB）</span>
+          <input type="number" id="cost-traffic" value="50" min="1" step="1" />
+        </label>
+        <label class="field">
+          <span>优惠折扣（如 8 折填 0.8，无折扣填 1）</span>
+          <input type="number" id="cost-discount" value="0.8" min="0.1" max="1" step="0.05" />
+        </label>
+        <label class="field">
+          <span>平均使用节点倍率（如 1x / 1.5x / 2x）</span>
+          <input type="number" id="cost-mult" value="1" min="0.1" max="10" step="0.1" />
+        </label>
+      </div>
+
+      <div class="calc-result" id="cost-result"></div>
+    </section>
+
+    <!-- Tool 3: 流量使用估算器 -->
+    <section id="tool-traffic" class="tool-block">
+      <div class="tool-head">
+        <span class="kicker-num">TOOL-03</span>
+        <h2 class="serif">月度流量使用估算器（透明假设模型）</h2>
+      </div>
+      <p class="tool-desc">按每日习惯估算月耗流量（按每月 30 天计算），并自动匹配数据库中最接近的核验套餐档位。</p>
+
+      <div class="calc-grid">
+        <label class="field">
+          <span>日常网页 / 社媒 / 办公（小时/天）</span>
+          <input type="number" id="tr-web" value="3" min="0" max="24" step="0.5" />
+        </label>
+        <label class="field">
+          <span>AI 对话 / AI 编程工具（小时/天）</span>
+          <input type="number" id="tr-ai" value="2" min="0" max="24" step="0.5" />
+        </label>
+        <label class="field">
+          <span>1080p 流媒体视频（小时/天）</span>
+          <input type="number" id="tr-hd" value="1" min="0" max="24" step="0.5" />
+        </label>
+        <label class="field">
+          <span>4K 超清流媒体（小时/天）</span>
+          <input type="number" id="tr-4k" value="0" min="0" max="24" step="0.5" />
+        </label>
+        <label class="field">
+          <span>大文件下载 / 镜像同步（GB/月）</span>
+          <input type="number" id="tr-dl" value="10" min="0" max="2000" step="5" />
+        </label>
+      </div>
+
+      <div class="calc-result" id="traffic-result"></div>
+      <p class="mono" style="font-size:0.76rem; color:var(--ink-subtle); margin-top:10px;">
+        估算假设口径（透明公开）：网页/办公 ≈ 0.15 GB/小时；AI 对话与代码接口 ≈ 0.08 GB/小时；1080p 视频 ≈ 1.5 GB/小时；4K 视频 ≈ 6.5 GB/小时；另预留 15% 冗余缓冲。
+      </p>
+    </section>
+
+    <!-- Tool 4: 线路知识图解 -->
+    <section id="tool-route" class="tool-block">
+      <div class="tool-head">
+        <span class="kicker-num">TOOL-04</span>
+        <h2 class="serif">线路知识交互图解（直连 / 中转 / BGP / IPLC / IEPL）</h2>
+      </div>
+      <RouteDiagramSvg interactive={true} />
+    </section>
+
+    <!-- Tool 5: 客户端选择助手 -->
+    <section id="tool-client" class="tool-block">
+      <div class="tool-head">
+        <span class="kicker-num">TOOL-05</span>
+        <h2 class="serif">客户端选择助手</h2>
+      </div>
+      <p class="tool-desc">选择您的操作系统与机场提供的订阅格式，查看推荐客户端、内核兼容性与对应配置教程。</p>
+
+      <div class="calc-grid">
+        <label class="field">
+          <span>操作系统</span>
+          <select id="cli-os">
+            <option value="windows">Windows 10 / 11</option>
+            <option value="macos">macOS (Apple Silicon / Intel)</option>
+            <option value="android">Android</option>
+            <option value="ios">iOS / iPadOS</option>
+            <option value="linux">Linux (Desktop / Server)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>订阅格式</span>
+          <select id="cli-sub">
+            <option value="clash">Clash / Mihomo YAML 订阅</option>
+            <option value="v2ray">V2Ray / Base64 通用节点订阅</option>
+            <option value="singbox">sing-box JSON 订阅</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="calc-result" id="client-result"></div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline define:vars={{ allPackages }}>
+  (() => {
+    // 1. Package Comparison Tool
+    const picker = document.getElementById('compare-picker');
+    const out = document.getElementById('compare-output');
+    const hint = document.getElementById('compare-hint');
+
+    function renderCompare() {
+      const checked = Array.from(picker.querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value);
+      if (checked.length > 5) {
+        hint.textContent = '最多同时对比 5 个套餐，请先取消勾选多余选项。';
+      } else if (checked.length < 2) {
+        hint.textContent = '请至少勾选 2 个套餐以生成横向对比表。';
+      } else {
+        hint.textContent = `当前已选择 ${checked.length} 个套餐参与实时对比：`;
+      }
+
+      const selected = checked
+        .slice(0, 5)
+        .map((id) => allPackages.find((p) => p.id === id))
+        .filter(Boolean);
+
+      if (!selected.length) {
+        out.innerHTML = '<p style="padding:14px;">暂未选择套餐。</p>';
+        return;
+      }
+
+      const cycleLabel = (t) => (t === 'monthly' ? '月付' : t === 'yearly' ? '年付' : '一次性不限时');
+      const rows = [
+        ['所属品牌', (p) => `<a href="/brands/${p.brandSlug}/"><strong>${p.brandName}</strong></a>`],
+        ['打折前标价', (p) => `<span class="mono">${p.priceLabel}</span>`],
+        ['计费周期', (p) => cycleLabel(p.billingType)],
+        ['标称流量', (p) => `<span class="mono">${p.trafficLabel}</span>`],
+        ['每 GB 成本', (p) => `<span class="mono">${p.pricePerGb !== null ? '¥' + p.pricePerGb.toFixed(3) + '/GB' : '待核验'}</span>`],
+        ['节点倍率', (p) => (p.multiplier ? `${p.multiplier}x` : '待核验')],
+        ['设备数量上限', (p) => p.deviceLimit],
+        ['底层线路', (p) => p.routeType],
+        ['代理协议', (p) => p.protocols.join(' / ')],
+        ['退款政策', (p) => p.refundPolicy],
+        ['结算优惠码', (p) => `<span class="badge badge-sage">${p.promoCode || '无'}</span>`]
+      ];
+
+      out.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              ${selected.map((p) => `<th>${p.brandName} · ${p.name}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map(
+                ([label, fn]) => `
+              <tr>
+                <td><strong>${label}</strong></td>
+                ${selected.map((p) => `<td>${fn(p)}</td>`).join('')}
+              </tr>`
+              )
+              .join('')}
+          </tbody>
+        </table>`;
+    }
+
+    picker?.addEventListener('change', (e) => {
+      const checked = picker.querySelectorAll('input[type="checkbox"]:checked');
+      if (checked.length > 5 && e.target.checked) {
+        e.target.checked = false;
+      }
+      renderCompare();
+    });
+    renderCompare();
+
+    // 2. Cost Per GB Calculator
+    const cCycle = document.getElementById('cost-cycle');
+    const cPrice = document.getElementById('cost-price');
+    const cTraffic = document.getElementById('cost-traffic');
+    const cDiscount = document.getElementById('cost-discount');
+    const cMult = document.getElementById('cost-mult');
+    const cLabel = document.getElementById('cost-traffic-label');
+    const cRes = document.getElementById('cost-result');
+
+    function calcCost() {
+      const cycle = cCycle.value;
+      const price = Math.max(0.01, parseFloat(cPrice.value) || 0);
+      const traffic = Math.max(1, parseFloat(cTraffic.value) || 1);
+      const disc = Math.min(1, Math.max(0.1, parseFloat(cDiscount.value) || 1));
+      const mult = Math.max(0.1, parseFloat(cMult.value) || 1);
+
+      cLabel.textContent = cycle === 'yearly' ? '每月重置流量（GB/月）' : cycle === 'monthly' ? '每月流量（GB/月）' : '流量包总容量（GB）';
+
+      const actualPrice = price * disc;
+      const totalNominalGb = cycle === 'yearly' ? traffic * 12 : traffic;
+      const effectiveGb = totalNominalGb / mult;
+      const nominalPerGb = actualPrice / totalNominalGb;
+      const effectivePerGb = actualPrice / effectiveGb;
+      const monthlyEq = cycle === 'yearly' ? actualPrice / 12 : cycle === 'monthly' ? actualPrice : null;
+
+      cRes.innerHTML = `
+        <div class="res-grid mono">
+          <div><span>折后实付总额</span><strong>¥${actualPrice.toFixed(2)}</strong></div>
+          <div><span>折合月均支出</span><strong>${monthlyEq !== null ? '¥' + monthlyEq.toFixed(2) + '/月' : '按需消耗'}</strong></div>
+          <div><span>周期标称总流量</span><strong>${totalNominalGb.toFixed(0)} GB</strong></div>
+          <div><span>倍率折损后有效流量</span><strong>${effectiveGb.toFixed(1)} GB</strong></div>
+          <div><span>标称每 GB 成本</span><strong>¥${nominalPerGb.toFixed(3)} / GB</strong></div>
+          <div class="res-hi"><span>实际有效每 GB 成本</span><strong>¥${effectivePerGb.toFixed(3)} / GB</strong></div>
+        </div>`;
+    }
+    [cCycle, cPrice, cTraffic, cDiscount, cMult].forEach((el) => el?.addEventListener('input', calcCost));
+    calcCost();
+
+    // 3. Traffic Estimator
+    const tWeb = document.getElementById('tr-web');
+    const tAi = document.getElementById('tr-ai');
+    const tHd = document.getElementById('tr-hd');
+    const t4k = document.getElementById('tr-4k');
+    const tDl = document.getElementById('tr-dl');
+    const tRes = document.getElementById('traffic-result');
+
+    function calcTraffic() {
+      const web = (parseFloat(tWeb.value) || 0) * 0.15 * 30;
+      const ai = (parseFloat(tAi.value) || 0) * 0.08 * 30;
+      const hd = (parseFloat(tHd.value) || 0) * 1.5 * 30;
+      const uhd = (parseFloat(t4k.value) || 0) * 6.5 * 30;
+      const dl = parseFloat(tDl.value) || 0;
+      const rawGb = web + ai + hd + uhd + dl;
+      const suggestedGb = Math.ceil(rawGb * 1.15);
+
+      const matches = allPackages
+        .filter((p) => p.billingType === 'monthly' && p.trafficGb !== null && p.trafficGb >= suggestedGb)
+        .sort((a, b) => a.priceCny - b.priceCny)
+        .slice(0, 3);
+
+      tRes.innerHTML = `
+        <div class="res-grid mono">
+          <div><span>网页/办公月耗</span><strong>${web.toFixed(1)} GB</strong></div>
+          <div><span>AI 对话与开发月耗</span><strong>${ai.toFixed(1)} GB</strong></div>
+          <div><span>视频流媒体月耗</span><strong>${(hd + uhd).toFixed(1)} GB</strong></div>
+          <div><span>基础预估总流量</span><strong>${rawGb.toFixed(1)} GB/月</strong></div>
+          <div class="res-hi"><span>含 15% 冗余建议档位</span><strong>${suggestedGb} GB/月</strong></div>
+        </div>
+        <div style="margin-top:12px; font-size:0.86rem;">
+          <strong>匹配核验月付套餐参考：</strong>
+          ${
+            matches.length
+              ? matches.map((m) => `<a href="/brands/${m.brandSlug}/" class="badge badge-sage" style="margin-right:6px; text-decoration:none;">${m.brandName} · ${m.name}（${m.priceLabel.replace('（打折前）', '')} / ${m.trafficLabel}）</a>`).join('')
+              : '预估流量超过单月 1.2T，建议组合多账号或企业定制线路。'
+          }
+        </div>`;
+    }
+    [tWeb, tAi, tHd, t4k, tDl].forEach((el) => el?.addEventListener('input', calcTraffic));
+    calcTraffic();
+
+    // 5. Client Assistant
+    const cliOs = document.getElementById('cli-os');
+    const cliSub = document.getElementById('cli-sub');
+    const cliRes = document.getElementById('client-result');
+
+    const matrix = {
+      windows: {
+        clash: { rec: 'Clash Verge Rev / FlClash', core: 'Mihomo (Clash Meta)', note: '原生解析 Clash YAML 订阅，支持 TUN 全局模式、VLESS 与 Hysteria2。', link: '/articles/clash-verge-rev-guide/' },
+        v2ray: { rec: 'v2rayN（配合 Xray 或 sing-box 内核）', core: 'Xray / sing-box', note: '直接导入 Base64 / V2Ray 订阅链接，适合偏好轻量列表管理的 Windows 用户。', link: '/articles/v2rayn-guide/' },
+        singbox: { rec: 'sing-box CLI / GUI 或 v2rayN (sing-box 内核)', core: 'sing-box', note: '现代统一配置格式，性能开销低，支持完整路由规则与 TUN。', link: '/articles/sing-box-guide/' }
+      },
+      macos: {
+        clash: { rec: 'Clash Verge Rev / Stash for macOS / ClashX Meta', core: 'Mihomo / Stash Core', note: 'Apple Silicon 原生支持完善，推荐使用 Clash Verge Rev 或 Stash 统一管理规则。', link: '/articles/mac-airport-clients/' },
+        v2ray: { rec: 'V2RayXS / Clash Verge Rev（需订阅转换）', core: 'Xray / Mihomo', note: '若机场仅提供 V2Ray Base64 订阅，优先确认是否同时提供 Clash 专用订阅链接。', link: '/articles/mac-airport-clients/' },
+        singbox: { rec: 'sing-box for macOS (SFM)', core: 'sing-box', note: 'Mac App Store / GitHub 均提供原生应用，原生加载 sing-box JSON 订阅。', link: '/articles/sing-box-guide/' }
+      },
+      android: {
+        clash: { rec: 'FlClash / Clash Meta for Android', core: 'Mihomo', note: '完整兼容 Clash 规则集与分应用代理，注意在系统电池设置中关闭后台限制。', link: '/articles/android-airport-clients/' },
+        v2ray: { rec: 'v2rayNG', core: 'Xray', note: '安卓最经典的轻量客户端，导入通用订阅极快，支持按应用分流。', link: '/articles/v2rayng-guide/' },
+        singbox: { rec: 'sing-box for Android (SFA)', core: 'sing-box', note: '官方安卓客户端，内存占用低，适配现代协议。', link: '/articles/sing-box-guide/' }
+      },
+      ios: {
+        clash: { rec: 'Stash / Shadowrocket', core: 'Stash Core / Shadowrocket', note: 'Stash 原生兼容 Clash 覆写配置；Shadowrocket 可识别多数订阅，需外区 Apple ID 下载。', link: '/articles/stash-guide/' },
+        v2ray: { rec: 'Shadowrocket（小火箭）/ Quantumult X', core: '独立 iOS 原生内核', note: '小火箭对各类机场通用订阅兼容性最广，新手上手成本最低。', link: '/articles/shadowrocket-guide/' },
+        singbox: { rec: 'sing-box for iOS (SFI) / Shadowrocket', core: 'sing-box', note: 'SFI 原生支持 sing-box 远程订阅配置。', link: '/articles/ios-airport-clients/' }
+      },
+      linux: {
+        clash: { rec: 'Clash Verge Rev (AppImage/deb) / mihomo CLI', core: 'Mihomo', note: '桌面端推荐 Clash Verge Rev；无图形界面服务器推荐 systemd 运行 mihomo。', link: '/articles/linux-airport-clients/' },
+        v2ray: { rec: 'v2rayA / Xray CLI', core: 'Xray', note: 'v2rayA 提供 Web UI，方便局域网与透明代理部署。', link: '/articles/linux-airport-clients/' },
+        singbox: { rec: 'sing-box CLI (systemd)', core: 'sing-box', note: 'Linux 服务器与透明代理首选内核，配置结构统一。', link: '/articles/sing-box-guide/' }
+      }
+    };
+
+    function renderClient() {
+      const item = matrix[cliOs.value]?.[cliSub.value];
+      if (!item) return;
+      cliRes.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div><strong>推荐客户端：</strong><span class="badge badge-terracotta">${item.rec}</span></div>
+          <div><strong>底层内核：</strong><span class="mono">${item.core}</span></div>
+          <div style="color:var(--ink-muted); font-size:0.9rem;"><strong>兼容性说明：</strong>${item.note}</div>
+          <div><a href="${item.link}" class="link-inline">阅读对应安装与配置教程 →</a></div>
+        </div>`;
+    }
+    [cliOs, cliSub].forEach((el) => el?.addEventListener('change', renderClient));
+    renderClient();
+  })();
+</script>
+
+<style>
+  .tool-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .tool-jump a {
+    padding: 6px 12px;
+    border: 1px solid var(--ink-graphite);
+    background: var(--surface-paper);
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+  .tool-jump a:hover {
+    background: var(--ink-graphite);
+    color: var(--surface-paper);
+  }
+  .tool-block {
+    background: var(--surface-paper);
+    border: 2px solid var(--ink-graphite);
+    padding: clamp(16px, 3vw, 28px);
+    margin-bottom: 28px;
+  }
+  .tool-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .tool-head h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .tool-desc {
+    margin: 0 0 16px;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+  .compare-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 10px;
+    background: var(--bg-ceramic);
+    border: 1px solid var(--rule-hairline);
+  }
+  .picker-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-paper);
+    border: 1px solid var(--rule-hairline);
+    padding: 5px 10px;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .field input,
+  .field select {
+    padding: 8px 10px;
+    border: 1px solid var(--ink-graphite);
+    background: #fff;
+    font-size: 0.92rem;
+    color: var(--ink-graphite);
+  }
+  .calc-result {
+    background: var(--bg-ceramic);
+    border: 1px solid var(--ink-graphite);
+    padding: 14px 16px;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+  }
+  .res-grid > div {
+    background: var(--surface-paper);
+    border: 1px solid var(--rule-hairline);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .res-grid span {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+  .res-grid strong {
+    font-size: 1.15rem;
+    color: var(--ink-graphite);
+  }
+  .res-grid .res-hi {
+    border-color: var(--accent-terracotta);
+    background: var(--terracotta-tint);
+  }
+  .res-grid .res-hi strong {
+    color: #8c3d22;
+  }
+</style>

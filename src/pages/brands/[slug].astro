@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allAirports, getAllPackages } from '../../data/airports/index';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return allAirports.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand }
+  }));
+}
+
+const { brand } = Astro.props;
+const brandPackages = getAllPackages().filter((p) => p.brandSlug === brand.slug);
+const others = allAirports.filter((b) => b.slug !== brand.slug);
+
+const title = `${brand.name}机场档案（2026–2027）：套餐报价、每GB成本与核验记录｜机场研报`;
+const description = `${brand.name}（${brand.code}）独立研究档案：${brand.pricing}，优惠码 ${brand.promo_code}。查看全部套餐折算单价、优缺点、核验状态与客户端兼容性。`;
+const canonicalPath = `/brands/${brand.slug}/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+      { '@type': 'ListItem', position: 2, name: '品牌数据库', item: `${SITE.domain}/brands/` },
+      { '@type': 'ListItem', position: 3, name: `${brand.name}档案`, item: `${SITE.domain}${canonicalPath}` }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${brand.name}机场档案（2026–2027）`,
+    description,
+    datePublished: brand.last_verified,
+    dateModified: brand.updated_at,
+    author: { '@type': 'Organization', name: SITE.brandCn }
+  }
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} ogType="article" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:26px 0 44px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li><a href="/brands/">品牌数据库</a></li>
+      <li aria-current="page">{brand.name}</li>
+    </ol>
+
+    <section class="dossier-head">
+      <div class="dh-top">
+        <div class="dh-identity">
+          <img src={brand.logo} alt={`${brand.name} 档案标志`} width="56" height="56" />
+          <div>
+            <div class="mono" style="font-size:0.78rem; color:var(--accent-terracotta); font-weight:700;">
+              档案编号：{brand.code} · 更新日期：{brand.updated_at}
+            </div>
+            <h1 class="serif" style="margin:2px 0 4px; font-size:clamp(1.7rem,3vw,2.3rem);">{brand.name}机场研究档案</h1>
+          </div>
+        </div>
+        <div class="dh-cta">
+          <span class="badge badge-moss">{brand.verification_status}</span>
+          {brand.promo_code && (
+            <button type="button" class="btn-outline mono" id="copy-promo-btn" data-code={brand.promo_code}>
+              复制优惠码：{brand.promo_code}
+            </button>
+          )}
+          <a href={`/articles/${brand.slug}-review/`} class="btn-outline">阅读深度测评（5000字）</a>
+          {brand.cta_enabled && (
+            <a href={brand.register_url} target="_blank" rel="noopener noreferrer nofollow" class="btn-terracotta">
+              访问官网注册入口 ↗
+            </a>
+          )}
+        </div>
+      </div>
+
+      <p style="margin:14px 0 0; color:var(--ink-muted); font-size:0.96rem;">{brand.description}</p>
+    </section>
+
+    <section style="margin-top:26px;">
+      <h2 class="serif" style="font-size:1.35rem; margin:0 0 12px;">基础属性与核验台账</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <tbody>
+            <tr><th style="width:180px;">报价区间（打折前）</th><td class="mono">{brand.pricing}</td></tr>
+            <tr><th>流量规格与重置周期</th><td>{brand.traffic}（{brand.traffic_period}）</td></tr>
+            <tr><th>支持计费模式</th><td>{brand.billing_type.map((t) => (t === 'monthly' ? '月付' : t === 'yearly' ? '年付' : '一次性不限时')).join(' / ')}</td></tr>
+            <tr><th>底层线路架构</th><td>{brand.route_type}</td></tr>
+            <tr><th>代理协议支持</th><td>{brand.protocols.join('、')}</td></tr>
+            <tr><th>出口 IP 属性</th><td>{brand.ip_type}</td></tr>
+            <tr><th>常见兼容客户端</th><td>{brand.clients.join('、')}</td></tr>
+            <tr><th>退款与售后条款</th><td>{brand.refund_policy}</td></tr>
+            <tr><th>排序与推荐依据</th><td>{brand.ranking_basis}</td></tr>
+            <tr><th>资料来源与核验</th><td>{brand.source}（最近核验：{brand.last_verified}）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-top:28px;">
+      <h2 class="serif" style="font-size:1.35rem; margin:0 0 12px;">{brand.name} 全档位套餐成本拆解</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>打折前标价</th>
+              <th>折合月均</th>
+              <th>标称流量</th>
+              <th>每 GB 成本</th>
+              <th>倍率 / 设备</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brandPackages.map((p) => (
+              <tr>
+                <td><strong>{p.name}</strong> {p.featured && <span class="badge badge-sage">重点档</span>}</td>
+                <td class="mono">{p.priceLabel}</td>
+                <td class="mono">{p.monthlyEquivalentPrice !== null ? `¥${p.monthlyEquivalentPrice.toFixed(2)}/月` : '一次性'}</td>
+                <td class="mono">{p.trafficLabel}</td>
+                <td class="mono">{p.pricePerGb !== null ? `¥${p.pricePerGb.toFixed(3)}/GB` : '待核验'}</td>
+                <td class="mono">{p.multiplier ? `${p.multiplier}x` : '待核验'} / {p.deviceLimit}</td>
+                <td style="color:var(--ink-muted);">{p.notes || p.validity}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pros-cons-grid">
+      <div class="pc-box">
+        <h2 class="serif" style="font-size:1.15rem; margin:0 0 10px; color:var(--accent-moss);">核心优势与适配人群</h2>
+        <ul>
+          {brand.advantages.map((a) => <li>{a}</li>)}
+        </ul>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:12px 0 0;">
+          <strong>适用人群：</strong>{brand.audience.join('；')}
+        </p>
+      </div>
+      <div class="pc-box">
+        <h2 class="serif" style="font-size:1.15rem; margin:0 0 10px; color:var(--accent-terracotta);">局限性与下单前核验提示</h2>
+        <ul>
+          {brand.limitations.map((l) => <li>{l}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--ink-graphite);">
+      <h2 class="serif" style="font-size:1.2rem; margin:0 0 12px;">横向对比其他核验品牌</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        {others.map((o) => (
+          <a href={`/brands/${o.slug}/`} class="btn-outline">{o.code} · {o.name}</a>
+        ))}
+        <a href="/tools/" class="btn-terracotta">打开套餐对比计算器</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  document.getElementById('copy-promo-btn')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const code = btn.getAttribute('data-code');
+    if (code && navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = `已复制：${code}`;
+      });
+    }
+  });
+</script>
+
+<style>
+  .dossier-head {
+    background: var(--surface-paper);
+    border: 2px solid var(--ink-graphite);
+    padding: clamp(16px, 3vw, 28px);
+  }
+  .dh-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .dh-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .dh-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pros-cons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 26px;
+  }
+  .pc-box {
+    background: var(--surface-paper);
+    border: 1px solid var(--ink-graphite);
+    padding: 18px;
+  }
+  .pc-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+  }
+  .pc-box li {
+    margin-bottom: 6px;
+  }
+  @media (max-width: 760px) {
+    .pros-cons-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

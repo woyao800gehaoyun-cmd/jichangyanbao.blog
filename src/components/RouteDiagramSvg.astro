@@ -1,0 +1,180 @@
+---
+interface Props {
+  interactive?: boolean;
+}
+const { interactive = false } = Astro.props;
+---
+
+<div class="route-schematic" data-interactive={interactive ? 'true' : 'false'}>
+  {interactive && (
+    <div class="route-tabs" role="tablist" aria-label="线路拓扑切换">
+      <button type="button" class="route-tab is-active" data-route="all">全部对比</button>
+      <button type="button" class="route-tab" data-route="direct">直连（Direct）</button>
+      <button type="button" class="route-tab" data-route="transit">国内中转（Transit）</button>
+      <button type="button" class="route-tab" data-route="bgp">BGP 多线入口</button>
+      <button type="button" class="route-tab" data-route="iplc">IPLC / IEPL 专线</button>
+    </div>
+  )}
+
+  <div class="svg-frame">
+    <svg viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="代理网络四种常见传输链路结构示意图：直连、中转、BGP多线与IPLC/IEPL专线">
+      <rect x="0" y="0" width="920" height="340" fill="#FAFAF6" />
+      <!-- Structural column dividers -->
+      <line x1="210" y1="20" x2="210" y2="320" stroke="#272A29" stroke-opacity="0.14" stroke-dasharray="4 4" />
+      <line x1="460" y1="20" x2="460" y2="320" stroke="#272A29" stroke-opacity="0.14" stroke-dasharray="4 4" />
+      <line x1="700" y1="20" x2="700" y2="320" stroke="#272A29" stroke-opacity="0.14" stroke-dasharray="4 4" />
+
+      <!-- Column headers -->
+      <text x="105" y="34" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#525855">01. 本地客户端</text>
+      <text x="335" y="34" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#525855">02. 入口 / 跨境传输层</text>
+      <text x="580" y="34" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#525855">03. 境外落地节点</text>
+      <text x="810" y="34" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#525855">04. 目标服务</text>
+
+      <!-- Row 1: Direct -->
+      <g class="route-row" data-row="direct">
+        <rect x="24" y="56" width="160" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="104" y="83" text-anchor="middle" font-size="13" font-weight="600" fill="#272A29">用户宽带 (直连)</text>
+        <line x1="184" y1="79" x2="496" y2="79" stroke="#525855" stroke-width="2" stroke-dasharray="6 4" />
+        <rect x="255" y="64" width="160" height="30" fill="#FAFAF6" stroke="#525855" stroke-width="1" />
+        <text x="335" y="83" text-anchor="middle" font-size="11.5" fill="#525855">公网国际出口 (晚高峰易抖动)</text>
+        <rect x="496" y="56" width="168" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="580" y="83" text-anchor="middle" font-size="12.5" font-weight="600" fill="#272A29">境外直连 VPS 节点</text>
+        <line x1="664" y1="79" x2="736" y2="79" stroke="#272A29" stroke-width="1.5" />
+        <rect x="736" y="56" width="160" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="816" y="83" text-anchor="middle" font-size="12" fill="#272A29">Web / 流媒体 / AI</text>
+      </g>
+
+      <!-- Row 2: Transit -->
+      <g class="route-row" data-row="transit">
+        <rect x="24" y="122" width="160" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="104" y="149" text-anchor="middle" font-size="13" font-weight="600" fill="#272A29">用户宽带 (中转)</text>
+        <line x1="184" y1="145" x2="250" y2="145" stroke="#687965" stroke-width="2.2" />
+        <rect x="250" y="122" width="170" height="46" fill="#687965" stroke="#272A29" stroke-width="1.5" />
+        <text x="335" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#FAFAF6">国内中转机 (单线/双线)</text>
+        <text x="335" y="159" text-anchor="middle" font-size="10.5" fill="#EAE9E3">加密转发 · 改善路由</text>
+        <line x1="420" y1="145" x2="496" y2="145" stroke="#687965" stroke-width="2.2" />
+        <rect x="496" y="122" width="168" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="580" y="149" text-anchor="middle" font-size="12.5" font-weight="600" fill="#272A29">境外落地机房节点</text>
+        <line x1="664" y1="145" x2="736" y2="145" stroke="#272A29" stroke-width="1.5" />
+        <rect x="736" y="122" width="160" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="816" y="149" text-anchor="middle" font-size="12" fill="#272A29">Web / 流媒体 / AI</text>
+      </g>
+
+      <!-- Row 3: BGP -->
+      <g class="route-row" data-row="bgp">
+        <rect x="24" y="188" width="160" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="104" y="215" text-anchor="middle" font-size="13" font-weight="600" fill="#272A29">电信 / 联通 / 移动</text>
+        <line x1="184" y1="211" x2="250" y2="211" stroke="#687965" stroke-width="2.5" />
+        <rect x="250" y="188" width="170" height="46" fill="#C6CD91" stroke="#272A29" stroke-width="1.5" />
+        <text x="335" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#272A29">国内 BGP 多线入口</text>
+        <text x="335" y="225" text-anchor="middle" font-size="10.5" fill="#272A29">跨网自适应 · 低接入延迟</text>
+        <line x1="420" y1="211" x2="496" y2="211" stroke="#272A29" stroke-width="2.2" />
+        <rect x="496" y="188" width="168" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="580" y="215" text-anchor="middle" font-size="12.5" font-weight="600" fill="#272A29">境外多区域落地群</text>
+        <line x1="664" y1="211" x2="736" y2="211" stroke="#272A29" stroke-width="1.5" />
+        <rect x="736" y="188" width="160" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="816" y="215" text-anchor="middle" font-size="12" fill="#272A29">低抖动实时交互</text>
+      </g>
+
+      <!-- Row 4: IPLC/IEPL -->
+      <g class="route-row" data-row="iplc">
+        <rect x="24" y="254" width="160" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="104" y="281" text-anchor="middle" font-size="13" font-weight="600" fill="#272A29">用户宽带 (专线)</text>
+        <line x1="184" y1="277" x2="250" y2="277" stroke="#C66D4B" stroke-width="2.8" />
+        <rect x="250" y="254" width="170" height="46" fill="#C66D4B" stroke="#272A29" stroke-width="1.5" />
+        <text x="335" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#FAFAF6">IPLC / IEPL 跨境专线</text>
+        <text x="335" y="291" text-anchor="middle" font-size="10.5" fill="#FAFAF6">内网点对点 · 绕开公网拥塞</text>
+        <line x1="420" y1="277" x2="496" y2="277" stroke="#C66D4B" stroke-width="2.8" />
+        <rect x="496" y="254" width="168" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="580" y="281" text-anchor="middle" font-size="12.5" font-weight="600" fill="#272A29">港/日/新/美 专线落地</text>
+        <line x1="664" y1="277" x2="736" y2="277" stroke="#272A29" stroke-width="1.5" />
+        <rect x="736" y="254" width="160" height="46" fill="#EAE9E3" stroke="#272A29" stroke-width="1.5" />
+        <text x="816" y="281" text-anchor="middle" font-size="12" fill="#272A29">AI / 远程开发 / 4K</text>
+      </g>
+    </svg>
+  </div>
+
+  {interactive && (
+    <div id="route-detail-panel" class="route-detail-panel">
+      <strong>拓扑说明（全部对比）：</strong>四类链路的核心差异在于“国内入口是否具备 BGP 多线接入”以及“跨境段是否走公网国际出口”。直连成本最低但晚高峰易受骨干网拥塞影响；中转与 BGP 入口可改善跨运营商接入；IPLC/IEPL 专线通过点对点内网传输显著降低晚高峰丢包，但带宽成本最高。
+    </div>
+  )}
+</div>
+
+<style>
+  .route-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .route-tab {
+    appearance: none;
+    border: 1px solid var(--ink-graphite);
+    background: var(--surface-paper);
+    color: var(--ink-graphite);
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .route-tab.is-active {
+    background: var(--ink-graphite);
+    color: var(--surface-paper);
+  }
+  .svg-frame {
+    border: 1px solid var(--ink-graphite);
+    background: var(--surface-paper);
+    padding: 8px;
+    overflow-x: auto;
+  }
+  .svg-frame svg {
+    min-width: 680px;
+    width: 100%;
+  }
+  .route-row {
+    transition: opacity 0.18s ease;
+  }
+  .route-row.is-dimmed {
+    opacity: 0.22;
+  }
+  .route-detail-panel {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--surface-paper);
+    border: 1px solid var(--rule-hairline);
+    border-left: 3px solid var(--accent-terracotta);
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+</style>
+
+{interactive && (
+  <script is:inline>
+    (() => {
+      const notes = {
+        all: '<strong>拓扑说明（全部对比）：</strong>四类链路的核心差异在于“国内入口是否具备 BGP 多线接入”以及“跨境段是否走公网国际出口”。直连成本最低但晚高峰易受骨干网拥塞影响；中转与 BGP 入口可改善跨运营商接入；IPLC/IEPL 专线通过点对点内网传输显著降低晚高峰丢包，但带宽成本最高。',
+        direct: '<strong>直连（Direct）：</strong>客户端直接连接境外服务器，经过运营商公网国际出口。优点是部署成本低、无额外中转倍率；缺点是晚高峰（20:00–23:30）在普通 163/4837 线路上容易出现高丢包和剧烈抖动。',
+        transit: '<strong>国内中转（Transit）：</strong>先连入国内数据中心入口机，再经由加密隧道转发至境外落地机。可有效优化跨省路由与协议抗干扰能力，但稳定性取决于入口机带宽余量与上游出口质量。',
+        bgp: '<strong>BGP 多线入口：</strong>国内入口同时接入电信、联通、移动等多家运营商线路，通过 BGP 协议自动选择最优路径。跨网用户（例如移动宽带访问电信单线入口）延迟与丢包问题显著改善。',
+        iplc: '<strong>IPLC / IEPL 专线：</strong>国际私有租用线路（IPLC 为传统二层/时分复用专线，IEPL 为以太网专线），跨境段不经过公共互联网出口，晚高峰丢包率与抖动最低，但运营商带宽采购价昂贵，往往伴随更高套餐单价或高倍率计费。'
+      };
+      document.querySelectorAll('.route-schematic[data-interactive="true"]').forEach((box) => {
+        const tabs = box.querySelectorAll('.route-tab');
+        const rows = box.querySelectorAll('.route-row');
+        const panel = box.querySelector('#route-detail-panel');
+        tabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-route') || 'all';
+            tabs.forEach((t) => t.classList.toggle('is-active', t === btn));
+            rows.forEach((r) => {
+              const match = key === 'all' || r.getAttribute('data-row') === key;
+              r.classList.toggle('is-dimmed', !match);
+            });
+            if (panel && notes[key]) panel.innerHTML = notes[key];
+          });
+        });
+      });
+    })();
+  </script>
+)}

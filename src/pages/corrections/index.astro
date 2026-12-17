@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '资料纠错与核验线索提交｜机场研报';
+const description = '如发现机场研报中的套餐报价变动、优惠码失效、链接异常或文章技术错误，可通过本页规范提交核验线索。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/corrections/">
+  <div class="wrap" style="padding:28px 0 48px; max-width:860px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">资料纠错</li>
+    </ol>
+    <h1 class="serif" style="font-size:2rem; margin:0 0 16px;">资料纠错与核验线索</h1>
+    <div class="prose" style="background:var(--surface-paper); border:1px solid var(--ink-graphite); padding:24px;">
+      <p>机场研报实行严格的核验台账制度。若您发现以下任意情况，欢迎整理可核实的依据并反馈：</p>
+      <ul>
+        <li>已收录品牌的套餐价格、流量额度、优惠码或官网入口发生变动；</li>
+        <li>当前标记为“待核验”的线路架构、设备上限或退款条款已获得官方书面公告；</li>
+        <li>客户端教程、协议说明或故障排查命令中存在过时参数。</li>
+      </ul>
+      <h2>建议提供的核验信息</h2>
+      <ol>
+        <li>涉及页面 URL 或品牌档案编号（如 <code>YB-BR-001</code>）；</li>
+        <li>具体变动内容与核实日期；</li>
+        <li>官方公告或结算页截图等可交叉验证说明。</li>
+      </ol>
+      <p>所有核实通过的修订将同步更新对应档案的 <code>updated_at</code> 字段并记入 <a href="/changelog/">版本与更新记录</a>。</p>
+    </div>
+  </div>
+</BaseLayout>

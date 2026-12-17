@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-12-17",
+  "sourceSite": "https://airpoty.co/",
+  "policy": "严格禁止导入参考网站的品牌名称、Logo、官网、推广链接、价格、优惠码与评价。若某品牌同时存在于用户自有正式品牌档案中，仅使用用户自有正式资料，绝不从参考网站同步任何字段。",
+  "excludedThirdPartyBrands": [
+    {
+      "slug": "dalaoyun",
+      "observedName": "大佬云 Dalaoyun / DalaoCloud",
+      "sourceUrl": "https://airpoty.co/providers/dalaoyun/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "ermaoyun",
+      "observedName": "二猫云 ErMaoCloud",
+      "sourceUrl": "https://airpoty.co/providers/ermaoyun/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "huanqiuti",
+      "observedName": "环球梯 Huanqiuti",
+      "sourceUrl": "https://airpoty.co/providers/huanqiuti/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "kunpeng",
+      "observedName": "鲲鹏加速 Kunpeng",
+      "sourceUrl": "https://airpoty.co/providers/kunpeng/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "liulianyun",
+      "observedName": "榴莲云 Liulianyun / LiulianCloud",
+      "sourceUrl": "https://airpoty.co/providers/liulianyun/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "shandianshu",
+      "observedName": "闪电鼠 Shandianshu",
+      "sourceUrl": "https://airpoty.co/providers/shandianshu/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "shenxing",
+      "observedName": "神行加速 Shenxing / ShenxingJS",
+      "sourceUrl": "https://airpoty.co/providers/shenxing/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "shunyun",
+      "observedName": "瞬云机场 Shunyun",
+      "sourceUrl": "https://airpoty.co/providers/shunyun/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "suwangyun",
+      "observedName": "速网云 Suwangyun / Suwang Cloud",
+      "sourceUrl": "https://airpoty.co/providers/suwangyun/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "yunjiexian",
+      "observedName": "云界线 Yunjiexian",
+      "sourceUrl": "https://airpoty.co/providers/yunjiexian/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    },
+    {
+      "slug": "yuntu",
+      "observedName": "云图机场 Yuntu",
+      "sourceUrl": "https://airpoty.co/providers/yuntu/",
+      "status": "strictly_excluded",
+      "reason": "仅出现于参考网站，非己方正式合作或收录品牌"
+    }
+  ],
+  "overriddenByOwnedOfficialData": [
+    {
+      "slug": "edgenova",
+      "observedName": "EdgeNova 边缘节点",
+      "sourceUrl": "https://airpoty.co/providers/edgenova/",
+      "status": "owned_official_only",
+      "reason": "与用户自有品牌重名，强制以用户本地正式档案为准，屏蔽参考站所有数据"
+    },
+    {
+      "slug": "kexinyun",
+      "observedName": "可信云 Kosing",
+      "sourceUrl": "https://airpoty.co/providers/kexinyun/",
+      "status": "owned_official_only",
+      "reason": "与用户自有品牌重名，强制以用户本地正式档案为准，屏蔽参考站所有数据"
+    },
+    {
+      "slug": "kuaili",
+      "observedName": "快狸 KuaiLi",
+      "sourceUrl": "https://airpoty.co/providers/kuaili/",
+      "status": "owned_official_only",
+      "reason": "与用户自有品牌重名，强制以用户本地正式档案为准，屏蔽参考站所有数据"
+    },
+    {
+      "slug": "sujie",
+      "observedName": "速界 SpeedWorld",
+      "sourceUrl": "https://airpoty.co/providers/sujie/",
+      "status": "owned_official_only",
+      "reason": "与用户自有品牌重名，强制以用户本地正式档案为准，屏蔽参考站所有数据"
+    }
+  ]
+}

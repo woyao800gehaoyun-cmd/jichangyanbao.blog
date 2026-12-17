@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = '隐私政策｜机场研报';
+const description = '机场研报（jichangyanbao.blog）隐私政策：说明静态网站访问日志、本地交互工具运行方式与外链跳转规则。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/privacy/">
+  <div class="wrap" style="padding:28px 0 48px; max-width:860px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">隐私政策</li>
+    </ol>
+    <h1 class="serif" style="font-size:2rem; margin:0 0 16px;">隐私政策</h1>
+    <div class="prose" style="background:var(--surface-paper); border:1px solid var(--ink-graphite); padding:24px;">
+      <p>更新日期：{SITE.updatedDate}</p>
+      <h2>1. 无账号、无个人数据收集</h2>
+      <p>机场研报为纯静态信息研究网站，不要求用户注册账号，也不收集姓名、手机号、邮箱、支付信息或代理订阅链接。</p>
+      <h2>2. 本地运行工具与搜索</h2>
+      <p>本站的套餐对比器、每 GB 成本计算器、流量估算器、客户端助手以及 Pagefind 全文搜索均完全在您的浏览器本地执行，不会向服务器上传您输入的计算参数或搜索词。</p>
+      <h2>3. 第三方外部链接</h2>
+      <p>点击品牌档案中的官网入口将跳转至第三方服务商网站。第三方站点的隐私政策与数据实践由其各自负责，建议在注册前仔细阅读对应服务商条款。</p>
+    </div>
+  </div>
+</BaseLayout>

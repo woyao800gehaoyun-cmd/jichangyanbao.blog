@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = '版本与更新记录（Changelog）｜机场研报';
+const description = '记录机场研报（jichangyanbao.blog）全站版本迭代、品牌档案核验日志、专题扩充与 SEO 索引配置变更。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/changelog/">
+  <div class="wrap" style="padding:28px 0 48px; max-width:860px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">版本与更新记录</li>
+    </ol>
+    <h1 class="serif" style="font-size:2rem; margin:0 0 16px;">版本与更新记录</h1>
+    <div class="prose" style="background:var(--surface-paper); border:1px solid var(--ink-graphite); padding:24px;">
+      <h2>{SITE.reportId}（{SITE.updatedDate}）</h2>
+      <ul>
+        <li>正式上线“数字研究所 × 数据出版物 × 网络情报中心”原创视觉系统与 12 模块首页。</li>
+        <li>建立动态可扩展自有品牌数据库 <code>src/data/airports/</code>，完成首批 6 家品牌建档与第三方品牌隔离清单。</li>
+        <li>上线 60 篇原创深度研究文章，覆盖核心推荐、套餐成本、线路百科、出口 IP、AI 网络、全平台客户端教程与故障排查。</li>
+        <li>上线 5 款交互式研究工具（套餐对比器、每 GB 成本计算器、流量估算器、线路拓扑交互图解、客户端选择助手）。</li>
+        <li>集成 Pagefind 中文全文检索（Ctrl+K）、XML Sitemap、Robots.txt 与 IndexNow 通知脚本。</li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

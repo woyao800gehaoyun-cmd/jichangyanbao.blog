@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="bianyuanjiedian">
+  <rect x="2" y="2" width="60" height="60" rx="6" fill="#3E4442" stroke="#272A29" stroke-width="2"/>
+  <rect x="6" y="6" width="52" height="52" rx="3" fill="none" stroke="#EAE9E3" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="32" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" fill="#EAE9E3">BY</text>
+</svg>

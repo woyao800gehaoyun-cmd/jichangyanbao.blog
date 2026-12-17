@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { allAirports } from '../../data/airports/index';
+import { SITE } from '../../data/site';
+
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.cluster === 'recommend')
+  .sort((a, b) => a.data.code.localeCompare(b.data.code));
+
+const title = '2026–2027年机场推荐专题中心：稳定、性价比、新手与不限时选型｜机场研报';
+const description =
+  '机场研报推荐专题中心，汇集 2026–2027 机场推荐、梯子推荐、稳定机场、便宜机场、新手机场、不限时套餐与避坑指南等核心深度报告。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: '机场推荐', item: `${SITE.domain}/recommend/` }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/recommend/" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:28px 0 44px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">机场推荐</li>
+    </ol>
+
+    <div class="section-kicker">
+      <div class="kicker-left">
+        <span class="kicker-num">REC</span>
+        <span class="kicker-label">Recommendation Hub · 机场推荐专题</span>
+      </div>
+      <span class="mono" style="font-size:0.8rem;">专题文章：{articles.length} 篇 · 核验品牌：{allAirports.length} 家</span>
+    </div>
+
+    <h1 class="serif" style="font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 12px;">2026–2027年机场推荐专题中心</h1>
+    <p class="section-lead">
+      按预算区间、计费周期、使用门槛与稳定性需求拆分核心选型指南。所有结论基于透明价格核算与客观风险框架，不引用参考站点外部榜单。
+    </p>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>编号</th><th>专题报告</th><th>核心结论（Answer-First）</th><th>更新日期</th></tr>
+        </thead>
+        <tbody>
+          {articles.map((a) => (
+            <tr>
+              <td class="mono" style="color:var(--accent-terracotta); font-weight:700;">{a.data.code}</td>
+              <td style="min-width:200px;"><a href={`/articles/${a.id}/`} class="link-inline">{a.data.h1}</a></td>
+              <td style="color:var(--ink-muted);">{a.data.answerFirst}</td>
+              <td class="mono" style="white-space:nowrap;">{a.data.updatedAt}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const protocols = [
+  {
+    name: 'Shadowsocks (SS)',
+    transport: 'TCP / UDP (AEAD / 2022)',
+    encryption: 'AES-256-GCM / ChaCha20-Poly1305 / 2022-blake3',
+    clients: 'Clash Verge Rev, Shadowrocket, v2rayN, sing-box',
+    pros: '协议开销极低、性能高效、中转/专线场景广泛使用',
+    cons: '公网直连环境下需配合 SS-2022 或中转入口以降低特征识别风险'
+  },
+  {
+    name: 'ShadowsocksR (SSR)',
+    transport: 'TCP / UDP（已停止维护）',
+    encryption: '旧式流加密 + 协议混淆',
+    clients: '旧版客户端 / Shadowrocket',
+    pros: '仅作历史兼容参考',
+    cons: '早已停止维护，安全与抗干扰能力落后，2026–2027 新选型不建议优先依赖'
+  },
+  {
+    name: 'VMess',
+    transport: 'TCP / WS / gRPC + TLS',
+    encryption: 'AEAD（自动协商）',
+    clients: 'v2rayN, v2rayNG, Clash Meta, Shadowrocket, sing-box',
+    pros: '生态极其成熟，支持多种传输层封装与动态端口',
+    cons: '依赖客户端与服务端严格时间同步（误差需在 90 秒内），协议头开销略高于 VLESS'
+  },
+  {
+    name: 'VLESS',
+    transport: 'TCP / Reality / WS / gRPC + TLS',
+    encryption: '依赖外层 TLS / XTLS-Reality（零冗余加密）',
+    clients: 'v2rayN, v2rayNG, Clash Meta (Mihomo), Shadowrocket, sing-box',
+    pros: '无冗余加密开销，搭配 Reality 可大幅提升直连抗检测与首包握手效率',
+    cons: '需要现代内核（Xray / Mihomo / sing-box），老旧 Clash 原版内核不支持'
+  },
+  {
+    name: 'Trojan',
+    transport: 'TCP + 标准 TLS 1.2/1.3',
+    encryption: '标准 HTTPS/TLS 加密',
+    clients: 'Clash Verge Rev, Shadowrocket, Stash, v2rayN, sing-box',
+    pros: '流量特征高度接近标准 HTTPS 网页浏览，主流中转与专线机场广泛采用',
+    cons: '必须绑定有效 TLS 证书与域名，纯 TCP 承载在高丢包链路上吞吐受限'
+  },
+  {
+    name: 'Hysteria2',
+    transport: 'UDP (QUIC + 自定义拥塞控制)',
+    encryption: 'TLS 1.3 (QUIC)',
+    clients: 'Clash Meta (Mihomo), Shadowrocket, v2rayN, sing-box',
+    pros: '在高丢包、高延迟公网直连环境下吞吐恢复极快，晚高峰抗丢包能力突出',
+    cons: '依赖 UDP 传输，部分运营商或企业防火墙对 UDP 存在 QoS 限速或阻断'
+  },
+  {
+    name: 'sing-box（通用协议平台）',
+    transport: '全协议栈（SS / VMess / VLESS / Trojan / Hysteria2 / TUIC）',
+    encryption: '按底层协议自动适配',
+    clients: 'sing-box CLI/SFA/SFI/SFM, v2rayN, NekoBox',
+    pros: '统一配置模型、极低内存占用、原生 TUN 与 DNS 分流能力强大',
+    cons: 'JSON 配置文件手工编写门槛略高，建议配合机场原生 sing-box 订阅使用'
+  }
+];
+
+const title = '代理协议百科：SS、SSR、VMess、VLESS、Trojan、sing-box与Hysteria2对比｜机场研报';
+const description =
+  '全面对比 Shadowsocks (SS)、SSR、VMess、VLESS、Trojan、Hysteria2 与 sing-box 的传输机制、加密特征、客户端兼容性及适用线路场景。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: '协议百科', item: `${SITE.domain}/protocols/` }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/protocols/" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:28px 0 44px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">协议百科</li>
+    </ol>
+
+    <div class="section-kicker">
+      <div class="kicker-left">
+        <span class="kicker-num">PRO</span>
+        <span class="kicker-label">Protocol Encyclopedia · 代理协议百科</span>
+      </div>
+      <a href="/clients/" class="link-inline">查看客户端内核支持 →</a>
+    </div>
+
+    <h1 class="serif" style="font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 12px;">代理协议百科与技术对照表</h1>
+    <p class="section-lead">
+      协议本身并不直接决定网速上限——真正决定体验的是“底层线路质量 + 协议对当前网络环境的适配度”。下表整理 2026–2027 主流协议的核心差异。
+    </p>
+
+    <div class="table-scroll" style="margin-bottom:28px;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>协议 / 内核</th>
+            <th>传输承载</th>
+            <th>加密机制</th>
+            <th>主要兼容客户端</th>
+            <th>优势特征</th>
+            <th>局限与注意点</th>
+          </tr>
+        </thead>
+        <tbody>
+          {protocols.map((p) => (
+            <tr>
+              <td><strong class="mono">{p.name}</strong></td>
+              <td>{p.transport}</td>
+              <td class="mono" style="font-size:0.8rem;">{p.encryption}</td>
+              <td>{p.clients}</td>
+              <td style="color:var(--accent-moss);">{p.pros}</td>
+              <td style="color:var(--ink-muted);">{p.cons}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+      <a href="/articles/clash-meta-guide/" class="btn-outline">Mihomo (Clash Meta) 协议支持详解</a>
+      <a href="/articles/sing-box-guide/" class="btn-outline">sing-box 配置与协议教程</a>
+      <a href="/tools/#tool-client" class="btn-terracotta">匹配订阅格式与客户端</a>
+    </div>
+  </div>
+</BaseLayout>

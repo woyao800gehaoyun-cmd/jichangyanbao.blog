@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.data.code.localeCompare(b.data.code));
+
+const clusters = [
+  { key: 'all', label: `全部文章 (${articles.length})` },
+  { key: 'recommend', label: '核心推荐研究' },
+  { key: 'packages', label: '套餐成本研究' },
+  { key: 'routes', label: '线路与网络研究' },
+  { key: 'ip', label: '出口IP与风控' },
+  { key: 'ai', label: 'AI网络研究' },
+  { key: 'clients', label: '客户端教程' },
+  { key: 'troubleshooting', label: '故障排查与风险' }
+];
+
+const title = '使用教程与全部研究文章目录（60+ 篇原创专题）｜机场研报';
+const description =
+  '机场研报全部深度研究报告、客户端使用教程、线路百科、AI 网络配置与故障排查手册总目录，支持按研究集群实时筛选与站内全文搜索。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: '使用教程与文章总目', item: `${SITE.domain}/guides/` }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/guides/" jsonLd={jsonLd}>
+  <div class="wrap" style="padding:28px 0 44px;">
+    <ol class="breadcrumb">
+      <li><a href="/">首页</a></li>
+      <li aria-current="page">使用教程与深度文章总目</li>
+    </ol>
+
+    <div class="section-kicker">
+      <div class="kicker-left">
+        <span class="kicker-num">IDX</span>
+        <span class="kicker-label">Complete Research Catalog · 全站研究总目</span>
+      </div>
+      <span class="mono" style="font-size:0.8rem;">共计：{articles.length} 篇</span>
+    </div>
+
+    <h1 class="serif" style="font-size:clamp(1.8rem,3.4vw,2.5rem); margin:0 0 12px;">全部研究报告与使用教程</h1>
+    <p class="section-lead">按研究集群筛选全部原创文章，或按 <kbd>Ctrl+K</kbd> 使用 Pagefind 检索引擎进行中文全文检索。</p>
+
+    <div class="cluster-bar" id="cluster-bar">
+      {clusters.map((c, idx) => (
+        <button type="button" class={`cluster-btn ${idx === 0 ? 'is-active' : ''}`} data-cluster={c.key}>
+          {c.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table" id="guides-table">
+        <thead>
+          <tr><th>编号</th><th>研究集群</th><th>文章标题</th><th>核心关键词</th><th>更新日期</th></tr>
+        </thead>
+        <tbody>
+          {articles.map((a) => (
+            <tr data-cluster={a.data.cluster}>
+              <td class="mono" style="color:var(--accent-terracotta); font-weight:700; white-space:nowrap;">{a.data.code}</td>
+              <td><span class="badge badge-moss">{a.data.clusterLabel}</span></td>
+              <td><a href={`/articles/${a.id}/`} class="link-inline">{a.data.h1}</a></td>
+              <td class="mono" style="font-size:0.8rem; color:var(--ink-muted);">{a.data.primaryKeyword}</td>
+              <td class="mono" style="white-space:nowrap;">{a.data.updatedAt}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const bar = document.getElementById('cluster-bar');
+    const rows = document.querySelectorAll('#guides-table tbody tr');
+    bar?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cluster-btn');
+      if (!btn) return;
+      const target = btn.getAttribute('data-cluster');
+      bar.querySelectorAll('.cluster-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      rows.forEach((tr) => {
+        tr.style.display = target === 'all' || tr.getAttribute('data-cluster') === target ? '' : 'none';
+      });
+    });
+  })();
+</script>
+
+<style>
+  .cluster-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .cluster-btn {
+    appearance: none;
+    border: 1px solid var(--ink-graphite);
+    background: var(--surface-paper);
+    color: var(--ink-graphite);
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cluster-btn.is-active {
+    background: var(--ink-graphite);
+    color: var(--surface-paper);
+  }
+</style>
