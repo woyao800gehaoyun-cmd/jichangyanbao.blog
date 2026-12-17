@@ -4,3 +4,4 @@
 "2026-12-17T12:26:30.626Z","dry-run",91,0,"未向外部推送；确认域名上线后运行 node scripts/submit-indexnow.mjs --submit"
 "2026-12-17T13:00:41.161Z","submit",91,403,"IndexNow API response (failed)"
 "2026-12-17T13:02:36.648Z","submit",91,202,"IndexNow API response (accepted)"
+"2026-12-17T13:03:00.188Z","submit",91,200,"IndexNow API response (accepted)"
