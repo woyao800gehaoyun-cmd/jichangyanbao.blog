@@ -2,3 +2,4 @@
 "2026-12-17T10:48:33.738Z","dry-run",85,0,"未向外部推送；确认域名上线后运行 node scripts/submit-indexnow.mjs --submit"
 "2026-12-17T11:50:48.333Z","dry-run",91,0,"未向外部推送；确认域名上线后运行 node scripts/submit-indexnow.mjs --submit"
 "2026-12-17T12:26:30.626Z","dry-run",91,0,"未向外部推送；确认域名上线后运行 node scripts/submit-indexnow.mjs --submit"
+"2026-12-17T13:00:41.161Z","submit",91,403,"IndexNow API response (failed)"
