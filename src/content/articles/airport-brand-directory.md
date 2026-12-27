@@ -39,7 +39,7 @@ relatedSlugs: ["airport-provider-database-guide","airport-brand-reviews","airpor
 
 |排名|品牌|计费形态|打折前标价区间|优惠码|深度测评|官网入口|
 |---|---|---|---|---|---|---|
-|1|光年梯|月付/年付/不限时|月付¥18–¥130；年付¥89；不限时¥89/200G|GNT80|[测评](/articles/guangnianti-review/)|[直达](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)|
+|1|光年梯|月付/年付/不限时|月付¥18–¥130；年付¥89；不限时¥89/200G|GNT80|[测评](/articles/guangnianti-review/)|[直达](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)|
 |2|极连云|月付/年付/不限时|月付¥18–¥122；年付¥96；不限时¥399/600G|JLY888|[测评](/articles/jilianyun-review/)|[直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)|
 |3|边缘节点|纯月付|基础月付¥25/100G|xk808|[测评](/articles/bianyuanjiedian-review/)|[直达](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)|
 |4|快狸|纯月付|月付¥15–¥180（50G–1T）|kl888|[测评](/articles/kuaili-review/)|[直达](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)|

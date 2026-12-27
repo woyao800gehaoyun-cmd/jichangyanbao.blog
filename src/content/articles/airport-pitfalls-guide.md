@@ -98,7 +98,7 @@ relatedSlugs: ["airport-recommendation-2026-2027","cheap-airport-guide","unlimit
 
 |排名|品牌|首月试错档（打折前）|优惠码|深度测评|核验官网|
 |---|---|---|---|---|---|
-|1|光年梯|¥18/120G（主推年付¥89/年、不限时¥89/200G）|GNT80|[测评](/articles/guangnianti-review/)|[直达](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)|
+|1|光年梯|¥18/120G（主推年付¥89/年、不限时¥89/200G）|GNT80|[测评](/articles/guangnianti-review/)|[直达](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)|
 |2|极连云|¥18/100G（首推年付¥96/年、不限时¥399/600G）|JLY888|[测评](/articles/jilianyun-review/)|[直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)|
 |3|边缘节点|¥25/100G（纯月付克制型领头羊）|xk808|[测评](/articles/bianyuanjiedian-review/)|[直达](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)|
 |4|快狸|¥15/50G（月付¥15–¥180，¥35/250G甜点）|kl888|[测评](/articles/kuaili-review/)|[直达](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)|

@@ -27,7 +27,7 @@ relatedSlugs: ["tizi-recommendation-2026-2027","stable-airport-guide","value-air
 
 |名次|品牌|计费形态|起步月付|招牌档位（打折前）|优惠码|官网|
 |-|-|-|-|-|-|-|
-|1|[光年梯](/brands/guangnianti/)|月/年/不限时|18元/120G|89元/年；89元/200G不限时|GNT80|[入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)|
+|1|[光年梯](/brands/guangnianti/)|月/年/不限时|18元/120G|89元/年；89元/200G不限时|GNT80|[入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)|
 |2|[极连云](/brands/jilianyun/)|月/年/不限时|18元/100G|96元/年；60元/500G；122元/1T|JLY888|[入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)|
 |3|[边缘节点](/brands/bianyuanjiedian/)|纯月付|25元/100G|基础月付25元/100G|xk808|[入口](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)|
 |4|[快狸](/brands/kuaili/)|纯月付|15元/50G|灵狸35元/250G|kl888|[入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)|

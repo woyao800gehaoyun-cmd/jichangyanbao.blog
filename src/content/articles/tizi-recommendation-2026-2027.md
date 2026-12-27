@@ -81,7 +81,7 @@ relatedSlugs: ["airport-recommendation-2026-2027","beginner-airport-guide","stab
 
 |名次|品牌|核心月付（打折前）|年付或不限时特色|优惠码|官网|
 |-|-|-|-|-|-|
-|1|[光年梯](/brands/guangnianti/)|18元/120G、34元/220G、68元/450G、130元(待核验)|89元/年(50G/月)；89元/200G不限时|GNT80|[直达](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)|
+|1|[光年梯](/brands/guangnianti/)|18元/120G、34元/220G、68元/450G、130元(待核验)|89元/年(50G/月)；89元/200G不限时|GNT80|[直达](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)|
 |2|[极连云](/brands/jilianyun/)|18元/100G、32元/200G、60元/500G、122元/1T|96元/年(60G/月)；399元/600G不限时|JLY888|[直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)|
 |3|[边缘节点](/brands/bianyuanjiedian/)|基础25元/100G（高阶以官网为准）|暂无收录|xk808|[直达](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)|
 |4|[快狸](/brands/kuaili/)|15元/50G、22元/100G、35元/250G、95元/500G、180元/1T|暂无收录|kl888|[直达](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)|

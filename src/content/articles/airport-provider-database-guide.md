@@ -65,7 +65,7 @@ relatedSlugs: ["airport-brand-directory","airport-brand-reviews","airport-brand-
 
 |排名|品牌|已核验档位数|覆盖计费形态|优惠码|深度测评|官网入口|
 |---|---|---|---|---|---|---|
-|1|光年梯|6档(至尊版流量待核验)|月付/年付/不限时|GNT80|[测评](/articles/guangnianti-review/)|[直达](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)|
+|1|光年梯|6档(至尊版流量待核验)|月付/年付/不限时|GNT80|[测评](/articles/guangnianti-review/)|[直达](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)|
 |2|极连云|6档(含不限时¥399/600G)|月付/年付/不限时|JLY888|[测评](/articles/jilianyun-review/)|[直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)|
 |3|边缘节点|1档(¥25/100G，其余待核验)|纯月付|xk808|[测评](/articles/bianyuanjiedian-review/)|[直达](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)|
 |4|快狸|5档(¥15–¥180，50G–1T)|纯月付|kl888|[测评](/articles/kuaili-review/)|[直达](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)|

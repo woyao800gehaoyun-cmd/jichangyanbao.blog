@@ -61,7 +61,7 @@ relatedSlugs: ["tizi-recommendation-2026-2027","cheap-airport-guide","airport-pi
 
 |名次|品牌|首月推荐入门档|打折前月费|月流量|后续进阶亮点|优惠码|官网|
 |-|-|-|-|-|-|-|-|
-|1|[光年梯](/brands/guangnianti/)|基础套餐|18元|120G|89元/年(50G/月)；89元/200G不限时|GNT80|[入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)|
+|1|[光年梯](/brands/guangnianti/)|基础套餐|18元|120G|89元/年(50G/月)；89元/200G不限时|GNT80|[入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)|
 |2|[极连云](/brands/jilianyun/)|基础套餐|18元|100G|96元/年(60G/月)；60元/500G；122元/1T|JLY888|[入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)|
 |3|[边缘节点](/brands/bianyuanjiedian/)|基础套餐|25元|100G|克制型固定月付，规则简单|xk808|[入口](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)|
 |4|[快狸](/brands/kuaili/)|基础套餐|15元|50G|灵狸35元/250G中度甜点|kl888|[入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)|

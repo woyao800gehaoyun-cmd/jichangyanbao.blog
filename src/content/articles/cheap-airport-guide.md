@@ -36,7 +36,7 @@ relatedSlugs: ["value-airport-guide","beginner-airport-guide","airport-recommend
 
 |名次|品牌|低预算主打档位|打折前标价|流量配额|折合月均|标称单价|优惠码|官网|
 |-|-|-|-|-|-|-|-|-|
-|1|[光年梯](/brands/guangnianti/)|限时年付小包|89元/年|50G/月(年600G)|7.42元|0.148元/G|GNT80|[入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)|
+|1|[光年梯](/brands/guangnianti/)|限时年付小包|89元/年|50G/月(年600G)|7.42元|0.148元/G|GNT80|[入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)|
 |1|光年梯|不限时流量包|89元|200G|按需|0.445元|GNT80|同上|
 |1|光年梯|基础月付|18元/月|120G/月|18元|0.150元/G|GNT80|同上|
 |2|[极连云](/brands/jilianyun/)|限时年付套餐|96元/年|60G/月(年720G)|8.00元|0.133元/G|JLY888|[入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)|

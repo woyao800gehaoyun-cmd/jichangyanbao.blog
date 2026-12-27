@@ -27,7 +27,7 @@ relatedSlugs: ["airport-recommendation-2026-2027","cheap-airport-guide","stable-
 
 |品牌（综合排名）|代表档位|打折前标价|流量配额|标称单价|优惠码|官网|
 |-|-|-|-|-|-|-|
-|[光年梯](/brands/guangnianti/)（第1）|年付小包/不限时/基础|89元/89元/18元|50G月/200G/120G|0.148/0.445/0.150元|GNT80|[入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)|
+|[光年梯](/brands/guangnianti/)（第1）|年付小包/不限时/基础|89元/89元/18元|50G月/200G/120G|0.148/0.445/0.150元|GNT80|[入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)|
 |[极连云](/brands/jilianyun/)（第2）|年付/旗舰/尊享|96元/60元/122元|60G月/500G/1T|0.133/0.120/0.119元|JLY888|[入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)|
 |[边缘节点](/brands/bianyuanjiedian/)（第3）|基础月付|25元/月|100G/月|0.250元/G|xk808|[入口](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)|
 |[快狸](/brands/kuaili/)（第4）|基础/灵狸|15元/35元|50G/250G|0.300/0.140元|kl888|[入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)|

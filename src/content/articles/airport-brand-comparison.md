@@ -35,7 +35,7 @@ relatedSlugs: ["airport-brand-reviews","value-airport-guide","airport-brand-dire
 |1T–1.2T|¥130(待核验)|¥122/1T|待核验|¥180/1T|¥200/1T|¥200/1.2T|
 
 各家官网直达与独立测评入口统一列在这里，对比完想核实哪家直接点：
-- 第一光年梯：[官网](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)｜[测评](/articles/guangnianti-review/)
+- 第一光年梯：[官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)｜[测评](/articles/guangnianti-review/)
 - 第二极连云：[官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)｜[测评](/articles/jilianyun-review/)
 - 第三边缘节点：[官网](https://wep.edgenovaaff.com/#/?code=4wmwcLDL)｜[测评](/articles/bianyuanjiedian-review/)
 - 第四快狸：[官网](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)｜[测评](/articles/kuaili-review/)

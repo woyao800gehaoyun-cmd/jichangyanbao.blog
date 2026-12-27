@@ -44,7 +44,7 @@ relatedSlugs: ["airport-brand-comparison","airport-brand-directory","airport-rec
 
 ### 第一名：光年梯深度评测（档案编号YB-BR-001）
 
-官网入口：[光年梯官网](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)｜优惠码：GNT80｜单篇详评：[光年梯深度测评](/articles/guangnianti-review/)
+官网入口：[光年梯官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)｜优惠码：GNT80｜单篇详评：[光年梯深度测评](/articles/guangnianti-review/)
 
 光年梯全线共有六个档位，是六家里把“低门槛”三个字玩得最明白的一家。月付四档依次为：基础套餐十八元一百二十吉字节（约每吉字节一毛五）、晋级版三十四元两百二十吉字节（约一毛五分五）、专业版六十八元四百五十吉字节（约一毛五分一）、至尊版一百三十元（具体流量待核验）。此外还有两张百元内主推王牌：限时年付小包八十九元一年（每月五十吉字节，年累计六百吉字节，折合月均七块四毛二、每吉字节一毛四分八），以及不限时流量套餐八十九元两百吉字节（用完为止，折合每吉字节四毛四分五）。
 
